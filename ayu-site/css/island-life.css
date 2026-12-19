@@ -1,0 +1,97 @@
+.island-tools { display:flex; align-items:center; gap:8px; }
+#openSound,.isle-panel form button {
+  display:grid; place-items:center; width:40px; height:40px; padding:0;
+  color:#684d33; background:#fffaea; border-radius:50%; border:1px solid #d0b985;
+  box-shadow:0 3px #7a532625;
+}
+.isle-panel {
+  margin:auto; width:min(92vw,400px); max-height:85dvh; padding:24px; border-radius:24px;
+  background:#fffae9; color:#68492e; border:2px solid #f1ce95; box-shadow:0 5px #c49359;
+}
+.isle-panel::backdrop { background:#263a2d80; }
+.isle-panel form { float:right; }
+.isle-panel form button { font-size:22px; }
+.isle-panel small { color:#246957; font-weight:bold; letter-spacing:.08em; }
+.isle-panel h2 { margin:4px 0 18px; }
+.isle-panel label,.isle-panel a {
+  display:flex; align-items:center; justify-content:space-between; min-height:52px;
+  border-bottom:1px dashed #cdbb97; font-weight:bold; cursor:pointer;
+}
+.isle-panel input { accent-color:#25755f; width:22px; height:22px; cursor:pointer; }
+.isle-panel input[type=range] { width:55%; }
+.isle-panel p { font-size:14px; line-height:1.65; margin:14px 0; }
+#marketPanel section { background:#ffebc7; border-radius:14px; padding:16px; border-left:5px solid #dd8053; }
+#marketPanel section p { margin:6px 0 0; }
+#marketPanel a { text-decoration:none; font-size:14px; }
+#marketPanel b { color:#206959; }
+@media(max-width:760px) {
+  .island-tools { gap:4px; }
+  #openSound { width:34px; height:34px; }
+  .topbar { padding-inline:9px; gap:4px; }
+}
+.isle-resident {
+  position:absolute; z-index:5; translate:-50% -95%; width:3.45%; min-width:16px;
+  border:0; background:none; padding:0; aspect-ratio:66/90; line-height:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.isle-resident[hidden] { display:none; }
+.isle-resident::before { content:""; position:absolute; inset:-5px; }
+.shop-staff {
+  position:absolute; bottom:max(14px,env(safe-area-inset-bottom)); left:14px; z-index:8;
+  display:flex; align-items:center; gap:8px; max-width:min(245px,85%);
+  padding:5px 10px; border-radius:18px; background:#fff9e9; color:#523b30;
+  font: bold 13px/1.5 system-ui; box-shadow:0 2px 6px #53362226;
+}
+.isle-panel .shop-staff { position:relative; inset:auto; margin-top:14px; width:fit-content; background:#def1df; }
+.shop-staff button { background:none; border:none; padding:0; color:inherit; font:inherit; cursor:pointer; }
+.shop-staff svg { width:38px; display:block; margin:auto; }
+.shop-staff:has(.chat-portrait) { padding:14px 12px 12px 42px; }
+.shop-staff .chat-portrait { left:-6px; top:-7px; height:40px; width:40px; }
+.shop-staff button:focus-visible { outline:2px solid #267963; }
+.isle-resident svg { display:block; width:100%; overflow:visible; transform:scaleX(var(--face,1)); }
+.isle-resident:is(:focus-visible,:hover) svg { filter:drop-shadow(0 0 3px #fff7bd); }
+.isle-resident .foot-a,.isle-resident .foot-b { transform-box:fill-box; transform-origin:top center; }
+.isle-resident.walking .foot-a { animation:amble .34s ease-in-out infinite alternate; }
+.isle-resident.walking .foot-b { animation:amble .34s ease-in-out infinite alternate-reverse; }
+.isle-resident.walking .body-art { animation:hop .34s ease-in-out infinite; }
+@keyframes amble { from{transform:rotate(-28deg)} to{transform:rotate(28deg)} }
+@keyframes hop { 50% {transform:translateY(-3px)} }
+.isle-chat:not(:empty) {
+  position:absolute; z-index:8; translate:-50% 0; pointer-events:none;
+  display:grid; gap:3px; width:min(246px,72vw); padding:10px 14px 12px 49px;
+  background:#fff9e9; border:1px solid #cba672; border-radius:18px;
+  color:#60442e; font-size:14px; line-height:1.5; box-shadow:0 4px 8px #60412238;
+}
+.isle-chat.below:not(:empty)::after { top:-6px; bottom:auto; transform:translateX(-50%) rotate(225deg); }
+.isle-chat strong { color:#216757; font-size:15px; line-height:1.25; }
+.chat-portrait {
+  position:absolute; top:-7px; left:-8px; width:50px; height:50px;
+  padding:2px; background:#c5ead9; border:3px solid #fff9e9;
+  border-radius:50%; overflow:hidden; box-shadow:0 0 0 1px #cba672,0 3px 5px #60412226;
+}
+.isle-chat:not(:empty)::after {
+  content:""; position:absolute; left:var(--tail); bottom:-6px;
+  width:10px; height:10px; background:inherit; border:solid #cba672;
+  border-width:0 1px 1px 0; transform:translateX(-50%) rotate(45deg);
+}
+@media(max-width:480px) {
+  .isle-chat:not(:empty) { padding:5px 8px 5px 39px; font-size:12px; line-height:1.35; gap:1px; }
+  .isle-chat strong { font-size:13px; }
+  .chat-portrait { width:41px; height:41px; top:-5px; left:-6px; }
+}
+.isle-film,.isle-film b { position:absolute; inset:0; display:block; }
+.isle-film { transform:skewY(-8.5deg) scaleY(.84); overflow:hidden; background:#bfe2ea; }
+.isle-film b { background:url('../assets/ayu-island-latest.jpg?v=5d50cefb') center / cover; opacity:0; }
+.isle-film b:first-child { opacity:1; }
+.isle-film b:nth-child(2) { background-position:12% 5%; background-size:370%; }
+.isle-film b:last-child { background-position:83% 12%; background-size:310%; }
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.still-isle) .is-active .isle-film b:first-child { animation:flyover 5s ease-in-out infinite; }
+  body:not(.still-isle) .is-active .isle-film b:nth-child(2) { animation:visitTower 5s ease-in-out infinite; }
+  body:not(.still-isle) .is-active .isle-film b:last-child { animation:visitPort 5s ease-in-out infinite; }
+}
+@keyframes flyover { 0%,100%{transform:scale(1)} 46%{transform:scale(1.35)} }
+@keyframes visitTower { 0%,20%,60%,100%{opacity:0} 28%,50%{opacity:1} 60%{background-position:24% 15%} }
+@keyframes visitPort { 0%,50%,90%,100%{opacity:0} 59%,80%{opacity:1} 90%{background-position:96% 5%} }
+.still-isle .arrival-cloud-reveal { display:none; }
+.still-isle #islandArt *, .still-isle #islandArt *::before,.still-isle #islandArt *::after { animation:none!important; transition:none!important; }

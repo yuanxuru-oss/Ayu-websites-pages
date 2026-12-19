@@ -1,5 +1,6 @@
 /* Viewport adaptations and reduced-motion preferences. */
 
+.map-tools { display:none; }
 @media (max-width:900px) {
   .main-nav a {
     padding: 9px 11px;
@@ -116,6 +117,7 @@
     font-size: 76px;
   }
   .arrival {
+    overflow-anchor:none;
     padding: 105px 12px 55px;
   }
   .island-stage {
@@ -126,10 +128,18 @@
     padding: 0 14px;
   }
 
-  .island-stage img {
-    width: 100%;
-    max-width: 100%;
+  .island-stage.zoomed .island-art { width:max(100%,min(960px,94svh,220vw)); }
+  .footer { padding-bottom:calc(78px + env(safe-area-inset-bottom)); }
+  .arrival:has(.zoomed) { scroll-margin-top:0; }
+  .map-tools {
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin:24px auto 0; font-size:12px;
   }
+  .map-tools button {
+    min-height:44px; padding:8px 16px; border:0; border-radius:24px;
+    background:#236958; color:#fffdf0; font-weight:bold;
+  }
+  .arrival .arrival-foot { display:none; }
   .island-stage .runway {
     display: block;
     border-width: 2px;
@@ -198,6 +208,14 @@
   }
 }
 
+@media (orientation:landscape) and (max-height:540px) {
+  .loading-inner { width:min(94%,calc(137dvh - 184px)); padding-block:4px; overflow:visible; }
+  .boarding-pass { margin-top:4px; }
+  .luggage { margin:6px auto; }
+  .boarding-magnet { height:64px; margin:0 auto; }
+  .boarding-magnet::before { height:56px; }
+  #boardingMessage { margin:0; font-size:12px; }
+}
 @media (prefers-reduced-motion:reduce) {
   .arrival-cloud-reveal {
     display: none;

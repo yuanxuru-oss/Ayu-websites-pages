@@ -1,10 +1,8 @@
 .post-desk { display:none; }
 #room[data-scene="post-office"] .post-desk {
-  display:block; position:absolute; top:50%; left:50%; translate:-50% -50%;
-  width:max(100%,177.778dvh); aspect-ratio:16/9;
-  background:center / cover url("../assets/post-office.svg");
+  display:block; position:absolute; inset:0;
+  background:url("../assets/post-office.svg") center/100% 100%;
 }
-#room[data-scene="post-office"] { overflow:hidden; }
 #room .post-desk button { position:absolute; translate:-50% -50%; white-space:nowrap;
   width:clamp(58px,12%,200px); height:14%; min-height:44px;
   background:transparent; border:0; box-shadow:none; padding:0; outline:none;
@@ -50,12 +48,8 @@
 }
 @media(max-width:600px) {
   :is(#postBook,#postCard) { padding:15px; }
-  [data-post=wall] { left:50%; }
   :is(#postBook,#postCard) small { font-size:10px; }
 }
-@media(max-aspect-ratio:1/2) { [data-post=wall] { left:50%; } }
-@media(min-aspect-ratio:2/1) { [data-post=register] { top:calc(50% + 31dvh); } }
-
 #senderId,#passportNumber { font-weight:bold; color:#206458; overflow-wrap:anywhere; }
 #postCard [role=status] { font-weight:bold; color:#216450; }
 #postCard button:disabled { opacity:.64; cursor:wait; }
@@ -79,14 +73,4 @@
   #room .post-desk [data-post=wall]::before { animation-delay:-1.6s; }
   #room .post-desk span { transition:opacity .2s, translate .2s; }
   @keyframes postalGlow { from { opacity:.53; scale:.9; } to { opacity:1; scale:1.05; } }
-}
-@media(max-aspect-ratio:3/2) {
-  #room .post-desk [data-post=send] { left:calc(50% - 34vw); }
-  #room .post-desk button { width:18vw; min-width:48px; }
-}
-@media(max-aspect-ratio:4/3) {
-  #room .post-desk [data-post=send]::before {
-    content:"✉"; color:#fff8df; font-size:17px; background:#a83c2dcc;
-    width:32px; line-height:32px; border-radius:50%; margin:auto;
-  }
 }

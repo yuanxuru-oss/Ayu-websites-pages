@@ -89,7 +89,7 @@ export function initProjectDeck() {
   const sketchCards = cards.slice();
   initSketch(sketchCards, openWork, viewer);
   for (const entry of document.querySelectorAll('.building-hit[aria-haspopup="dialog"]')) {
-    if (entry.dataset.building === 'cinema') continue;
+    if (['cinema','market'].includes(entry.dataset.building)) continue;
     entry.addEventListener('click', () => {
       room.dataset.scene = entry.dataset.building;
       room.setAttribute('aria-label', entry.dataset.label);

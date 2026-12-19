@@ -42,10 +42,26 @@ html:has(#room[open]) { overflow:hidden; }
 #room {
   position:fixed; inset:0; margin:0; padding:0; border:none;
   width:100%; height:100%; max-width:none; max-height:none;
-  background: #ead0ab center / cover no-repeat;
+  background:#ead0ab; overflow:hidden;
 }
-#room[data-scene="atelier"] { background-image:url("../assets/atelier.jpg"); }
-#room[data-scene="workshop"] { background-image:url("../assets/workshop.jpg"); }
+.room-pan { display:none; }
+#room:is([data-scene="atelier"],[data-scene="workshop"],[data-scene="post-office"],[data-scene="bakery"]) .room-pan {
+  display:block; position:absolute; inset:0; overflow:auto; overscroll-behavior:contain;
+  scrollbar-width:none; container-type:size;
+}
+.room-scene { position:relative; width:max(100cqw,177.778cqh); aspect-ratio:16/9; background-size:100% 100%; }
+#room[data-scene="atelier"] .room-scene { background-image:url("../assets/atelier.jpg"); }
+#room[data-scene="workshop"] .room-scene { background-image:url("../assets/workshop.jpg"); }
+#room[data-scene="bakery"] .room-scene { background-image:url("../assets/bakery-interior.webp"); }
+#room[data-scene="bakery"].can-pan::after { bottom:96px; }
+@media (min-aspect-ratio: 16/9) {
+  #room[data-scene="bakery"].can-pan::after { display:none; }
+}
+#room.can-pan::after {
+  content:"左右滑动探索"; position:absolute; bottom:max(20px,env(safe-area-inset-bottom));
+  left:50%; translate:-50% 0; padding:6px 14px; font-size:13px;
+  border-radius:20px; color:#fffce8; background:#402611a6; pointer-events:none;
+}
 #room form { position:absolute; top:4%; left:4%; z-index:2; }
 #room button {
   cursor:pointer; color:#634329; background:#fff7df; border:1px solid #99754b;
@@ -53,12 +69,9 @@ html:has(#room[open]) { overflow:hidden; }
   box-shadow:0 4px 0 #a67e53,0 8px 20px #59300a33;
 }
 #room:not([data-scene="workshop"]) #boardHit { display:none; }
-#room[data-scene="workshop"] {
-  background-position:50% 44.4%; transform-origin:50% 44.4%; overflow:hidden;
-}
 #room #boardHit {
   position:absolute; top:44.4%; left:50%; translate:-50% -50%;
-  width:max(22vw,39dvh); height:max(14vw,25dvh); background:none;
+  width:22%; height:25%; background:none;
   border:none; box-shadow:none; color:#fff6c0; font:27px Georgia;
   text-shadow:0 1px 3px #91511e,0 0 8px #ffdf79; opacity:.7;
 }
@@ -146,7 +159,6 @@ html:has(#room[open]) { overflow:hidden; }
   @keyframes roomEnter { from { opacity:0; transform:scale(.96); } }
 }
 #room:not([data-scene="atelier"]) #bookHit { display:none; }
-#room[data-scene="atelier"] { background-position:24% 65%; }
 #room #bookHit {
   position:absolute; left:24%; top:65%; transform:translate(-50%,-50%);
   width:max(8vw,14dvh); height:max(5dvh,3vw); min-height:44px;

@@ -8,14 +8,15 @@
     </title>
     <link rel="stylesheet" href="./css/tokens.css">
     <link rel="stylesheet" href="./css/layout.css">
-    <link rel="stylesheet" href="./css/components.css?v=bounce4">
+    <link rel="stylesheet" href="./css/components.css?v=life1">
     <link rel="stylesheet" href="./css/motion.css?v=bounce4">
-    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="./css/responsive.css?v=fit3">
     <link rel="stylesheet" href="./css/personality.css">
-    <link rel="stylesheet" href="./css/project-deck.css?v=folio2">
-    <link rel="stylesheet" href="./css/post-office.css?v=stamp2">
+    <link rel="stylesheet" href="./css/project-deck.css?v=bake2">
+    <link rel="stylesheet" href="./css/post-office.css?v=fit1">
     <link rel="stylesheet" href="./css/award-shelf.css?v=fish1">
     <link rel="stylesheet" href="./css/tower.css?v=sky2">
+    <link rel="stylesheet" href="./css/island-life.css?v=bake1">
   </head>
   <body>
     <!-- Loading screen and persistent site navigation. -->
@@ -27,10 +28,6 @@
         <div class="boarding-pass">
           <div class="pass-main">
             <div class="airline">
-              <svg aria-hidden="true" viewBox="0 0 50 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-                <path d="M4 15Q17-7 31 15Q17 37 4 15ZM31 15H39L47 7V23L39 15M17 5V25M24 8V22"/>
-                <circle cx="11" cy="14" r="1" />
-              </svg>
               鱼骨岛航空 <small>BOARDING PASS</small>
             </div>
 
@@ -91,7 +88,7 @@
         </div>
         <p id="boardingMessage" role="status">登机牌已就绪，请确认登机</p>
         <div class="boarding-magnet">
-          <button type="button" id="confirmBoarding" autofocus>确认登机 <span aria-hidden="true">↗</span></button>
+          <button type="button" id="confirmBoarding" autofocus>确认登机</button>
         </div>
       </div>
     </dialog>
@@ -146,9 +143,12 @@
           </a>
         </nav>
       </details>
-      <a class="map-shortcut" href="#map">
-        飞往地图 ↓
-      </a>
+      <div class="island-tools">
+        <button id="openSound" aria-label="小岛设置" aria-haspopup="dialog">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 3 2 .9 3-1 2 3.6-2.3 2v3l2.3 2-2 3.6-3-1-2 .9-.7 3h-4l-.7-3-2-.9-3 1-2-3.6 2.3-2v-3l-2.3-2 2-3.6 3 1 2-.9z"/><circle cx="12" cy="12" r="3.5"/></svg>
+        </button>
+        <a class="map-shortcut" href="#map">飞往地图 ↓</a>
+      </div>
     </header>
     <!-- Independent shortcut rails sit outside the scrollable content. -->
     <nav class="social-rail" aria-label="阿鱼的社交链接">
@@ -395,7 +395,7 @@
             </button>
             <button type="button" class="building-hit building--atelier" data-building="atelier" data-label="创作小屋" aria-label="进入创作小屋" aria-haspopup="dialog">
             </button>
-            <button type="button" class="building-hit building--market" data-building="market" data-label="岛上集市" aria-label="岛上集市，轻触预览轻弹动效" aria-pressed="false">
+            <button type="button" class="building-hit building--market" data-building="market" data-label="岛上集市" aria-label="进入岛上集市" aria-haspopup="dialog">
             </button>
             <button type="button" class="building-hit building--bluehouse" data-building="bluehouse" data-label="阿鱼的小屋" aria-label="阿鱼的小屋，暂未开放" data-closed>
             </button>
@@ -406,7 +406,7 @@
             <button type="button" class="building-hit building--home-three" data-building="home-three" data-label="岛民小屋" aria-label="岛民小屋，暂未开放" data-closed>
             </button>
             <span class="building-sprite building--bakery" data-building-sprite="bakery" aria-hidden="true"></span>
-            <button type="button" class="building-hit building--bakery" data-building="bakery" data-label="面包房" aria-label="面包房，轻触让烟囱冒出烘焙热气" aria-pressed="false"></button>
+            <button type="button" class="building-hit building--bakery" data-building="bakery" data-label="面包房" aria-label="进入面包房" aria-haspopup="dialog"></button>
             <span class="building-effect bakery-smoke" data-building-effect="bakery" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="building-tip" data-building-tip="bakery">面包房 · 刚出炉</span>
             <span class="building-sprite building--post-office" data-building-sprite="post-office" aria-hidden="true"></span>
@@ -414,7 +414,7 @@
             <span class="building-effect post-envelope" data-building-effect="post-office" aria-hidden="true"><svg viewBox="0 0 48 34" fill="none"><rect x="1" y="1" width="46" height="32" rx="4" fill="#fff9e8" stroke="#794f27" stroke-width="2"/><path d="m2 3 22 17L46 3M2 31l15-13m29 13L31 18" stroke="#794f27" stroke-width="2"/><path d="M24 13c-5-6-10 1 0 7 10-6 5-13 0-7" fill="#e59266"/></svg></span>
             <span class="building-tip" data-building-tip="post-office">邮局 · 岛民登记</span>
             <button type="button" class="building-hit building--cinema" data-building="cinema" data-label="露天影院" aria-label="进入露天影院" aria-haspopup="dialog"></button>
-            <span class="building-effect cinema-screen" data-building-effect="cinema" aria-hidden="true"><i></i></span>
+            <span class="building-effect cinema-screen" data-building-effect="cinema" aria-hidden="true"><i class="isle-film"><b></b><b></b><b></b></i></span>
             <span class="building-tip" data-building-tip="cinema">露天影院 · 点击入座</span>
             <span class="building-tip" data-building-tip="tower">
               高光塔
@@ -449,6 +449,10 @@
             机场已到达
           </span>
         </div>
+        <div class="map-tools">
+          <button type="button" aria-controls="islandStage">放大地图</button>
+          <span>放大后左右滑动探索</span>
+        </div>
         <p class="arrival-foot">
           也可以用 Tab 选择建筑，按回车进入。
         </p>
@@ -457,13 +461,37 @@
     <footer class="footer">
       鱼骨岛 · Fishbone Island © 阿鱼 Ayu
     </footer>
-    <script type="module" src="./js/isle.js?v=isle2">
+    <script type="module" src="./js/main.js?v=fire2">
     </script>
+    <dialog id="soundPanel" class="isle-panel" aria-labelledby="soundTitle">
+      <form method="dialog"><button aria-label="关闭设置">×</button></form>
+      <small>FISHBONE ISLAND</small><h2 id="soundTitle">小岛设置</h2>
+      <label>背景音乐<input type="checkbox" id="musicOn" checked></label>
+      <label>海浪、鸟鸣与柴火声<input type="checkbox" id="shoreOn" checked></label>
+      <label>音量<input type="range" id="isleVolume" value="32" min="0" max="100"></label>
+      <label>减少小岛动画<input type="checkbox" id="quietMotion"></label>
+      <p role="status">确认登机后播放，进入影院时自动淡出。</p>
+    </dialog>
+    <dialog id="marketPanel" data-scene="market" class="isle-panel" aria-labelledby="marketTitle">
+      <form method="dialog"><button aria-label="离开市集">×</button></form>
+      <small>FISHBONE MARKET</small><h2 id="marketTitle">小岛市集</h2>
+      <section><strong>快闪摊位 · 即将登场</strong><p>第一期想把岛民们画成一套旅行贴纸。开放时间待公布。</p></section>
+      <h3>常驻摊位</h3>
+      <a href="./assets/ayu-island-latest.jpg" download="鱼骨岛全景.jpg">小岛全景壁纸 <b>下载原图 ↓</b></a>
+      <p>贴纸小铺、魔法杂货铺、创意工具摊和限定纪念品正在筹备中。</p>
+      <small>限时活动 · 暂无进行中的活动</small>
+    </dialog>
     <dialog id="room" aria-label="室内展览">
-      <div class="post-desk">
-        <button type="button" data-post="send" aria-haspopup="dialog"><span>寄明信片</span></button>
-        <button type="button" data-post="register" aria-haspopup="dialog"><span>翻开登记簿</span></button>
-        <button type="button" data-post="wall" aria-haspopup="dialog"><span>查看足迹</span></button>
+      <div class="room-pan">
+        <div class="room-scene">
+          <div class="post-desk">
+            <button type="button" data-post="send" aria-haspopup="dialog"><span>寄明信片</span></button>
+            <button type="button" data-post="register" aria-haspopup="dialog"><span>翻开登记簿</span></button>
+            <button type="button" data-post="wall" aria-haspopup="dialog"><span>查看足迹</span></button>
+          </div>
+          <button id="bookHit" aria-label="翻开画本" aria-haspopup="dialog"></button>
+          <button id="boardHit" aria-label="打开工坊项目板" aria-haspopup="dialog">✦</button>
+        </div>
       </div>
       <div class="tower-pan">
         <div class="tower-scene">
@@ -471,9 +499,7 @@
           <button aria-label="观星" style="left:43%;top:57%;width:12%;height:12%">✦</button>
         </div>
       </div>
-      <button id="bookHit" aria-label="翻开画本" aria-haspopup="dialog"></button>
       <form method="dialog"><button autofocus>← 返回地图</button></form>
-      <button id="boardHit" aria-label="打开工坊项目板" aria-haspopup="dialog">✦</button>
     </dialog>
     <script type="module" src="./js/tower.js?v=content2"></script>
     <dialog id="towerPanel" aria-labelledby="towerTitle">

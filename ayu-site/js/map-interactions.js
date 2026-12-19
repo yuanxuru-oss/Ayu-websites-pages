@@ -64,6 +64,7 @@ export function initMapInteractions() {
     });
     button.addEventListener('click', () => {
       if (button.hasAttribute('data-closed')) return showClosed(button);
+      if (button.dataset.building === 'market') return document.querySelector('#marketPanel').showModal();
       if (button.dataset.building === 'cinema') return openCinema();
       if (button.hasAttribute('aria-haspopup')) return;
       const selected = button.getAttribute('aria-pressed') !== 'true';
@@ -80,6 +81,7 @@ export function initMapInteractions() {
 
 function openCinema() {
   const room = document.createElement('dialog');
+  room.dataset.scene = 'cinema';
   room.setAttribute('aria-label', '露天影院');
   room.style.cssText = 'margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#34281f';
   const frame = document.createElement('iframe');
@@ -97,7 +99,9 @@ function openCinema() {
   room.addEventListener('close', () => {
     window.removeEventListener('message', leave);
     room.remove();
+    document.dispatchEvent(new CustomEvent('cinema-change', {detail:false}));
   }, {once:true});
   room.showModal();
+  document.dispatchEvent(new CustomEvent('cinema-change', {detail:true}));
   frame.focus();
 }
