@@ -1,7 +1,8 @@
 // Foot positions use the map illustration's 800 × 446 coordinate system.
 const locals = [
   {
-    name:'小芦', shop:'post-office', line:'今天的风，刚好能把信送到桥那头。',
+    name:'小芦', moment:'letter', aside:'再看看地址，差点把信送去对岸啦。',
+    night:'夜班的信，明早第一趟送。', shop:'post-office', line:'今天的风，刚好能把信送到桥那头。',
     path:[[626,89],[658,119],[610,151],[580,165],[551,179],[537,210],[512,216]], speed:10,
     art:`<path fill="#609c84" d="M18 67l6-29h18l5 27-11 4-5-7-3 7z"/>
     <path fill="#a7d886" d="M14 40Q5 36 9 24Q5 6 18 8q8 0 9 10l9-1Q40 3 50 8q9 4 5 17 6 18-19 18z"/>
@@ -10,7 +11,8 @@ const locals = [
     <path fill="#f5c14c" d="M16 43l31 17-10 4-25-17z"/><rect x="33" y="53" width="19" height="14" rx="3" fill="#f09b4e"/><path d="M34 56l8 6 9-6"/> `
   },
   {
-    name:'麦麦', shop:'bakery',line:'我闻到面包香了！要一起去吗？',
+    name:'麦麦', moment:'sniff', aside:'闻到了吗？这一炉加了点蜂蜜。',
+    night:'留了一只小面包，给晚归的人。', shop:'bakery',line:'我闻到面包香了！要一起去吗？',
     path:[[474,284],[457,291],[430,284],[410,271],[385,278],[339,278],[301,272],[270,262]], speed:12,
     art:`<path fill="#ffe5bd" d="M16 43Q3 33 19 25Q8 2 17 1q6-1 12 20h7Q39 0 46 2q8 1 0 23 19 19-9 21Z"/>
     <path d="M18 9l5 11m21-10-3 10" stroke="#e6937d"/>
@@ -20,15 +22,17 @@ const locals = [
     <path fill="#dd9540" d="M37 52Q51 24 57 36T43 59Z"/><path d="M49 40l6 3m-10 3 6 3" stroke="#ffecb6"/>`
   },
   {
-    name:'墨仔',line:'今晚露天影院开场，记得来找我呀！',
-    path:[[163,286],[193,300],[215,285],[239,240],[281,198],[345,185]],speed:9,
+    name:'墨仔', moment:'sit', aside:'嘘……我在等下一场。其实也没在等什么。',
+    night:'今晚的星星，比银幕上的还多。',line:'今晚露天影院开场，记得来找我呀！',
+    path:[[163,286],[154,283],[193,300],[215,285],[239,240],[281,198],[345,185]],speed:9,
     art:`<path fill="#365778" d="M18 42Q4 37 12 19T43 8q14 6 9 27L41 45Z"/>
     <ellipse cx="37" cy="25" rx="12" ry="13" fill="#fff7df"/><circle cx="41" cy="24" r="4" fill="#372e39"/>
     <path fill="#f7c050" d="M52 24l12 6-13 3z"/><path fill="#edb442" d="M20 43h22l3 24H18Z"/>
     <path fill="#55bbb1" d="M14 40h32v8H16L3 56l3-10Z"/><path d="M13 11Q12 2 5 4m11 5q2-7 6-6M26 53l10 9m-11-2 10-7"/>`
   },
   {
-    name:'栗子', shop:'market', line:'市集收摊前，来挑一罐蜂蜜吧！',
+    name:'栗子', moment:'wave', aside:'嘿！收摊前再尝一口蜂蜜吧。',
+    night:'小摊收好啦，明天见！', shop:'market', line:'市集收摊前，来挑一罐蜂蜜吧！',
     path:[[475,208],[446,222],[413,204],[388,194],[345,185]], speed:10,
     art:`<path fill="#efad54" d="M21 41h23l6 26H15z"/>
     <path fill="#c38255" d="M12 21C-3 7 20 0 22 13Q32 9 43 13C47 0 67 10 53 22Q64 46 33 46T12 21Z"/>
@@ -36,7 +40,8 @@ const locals = [
     <path d="M22 24v2m22-2v2m-14 6h6l-3 3zM20 50l26 1"/><path fill="#75b79c" d="M26 53h14v9H26z"/>`
   },
   {
-    name:'松松', ownArms:true, line:'创作小屋的画纸上，藏着一颗橡果。',
+    name:'松松', moment:'sketch', aside:'这片叶子的形状，我要画下来。',
+    night:'今晚想画一盏会发光的橡果灯。', ownArms:true, line:'创作小屋的画纸上，藏着一颗橡果。',
     path:[[204,188],[218,201],[234,225],[273,260],[318,274],[368,277]], speed:12,
     art:`<path fill="#cf7540" d="M32 67C4 76-8 30 10 27C24 24 26 46 14 46Q13 53 29 51Z"/>
     <path stroke="#ffce88" d="M17 64Q2 54 7 39Q10 32 15 36"/>
@@ -52,7 +57,8 @@ const locals = [
     <path fill="#eda45f" d="M20 52q12 0 10 8t-10-2m27-6q-10 2-7 8t9-3"/>`
   },
   {
-    name:'冰豆', ownArms:true, line:'高光塔里，每一枚奖章都有故事。',
+    name:'冰豆', moment:'look', aside:'站在这里，刚好能看见塔尖。',
+    night:'刚才有颗星星，从塔尖滑下去了。', ownArms:true, line:'高光塔里，每一枚奖章都有故事。',
     path:[[141,111],[160,122],[212,126],[250,144],[281,169],[291,195]], speed:9,
     art:`<path fill="#486989" d="M16 42Q0 48 4 62Q10 64 20 52M49 41Q62 43 63 30Q53 26 46 37"/>
     <path fill="#486989" d="M11 30C11 1 54 0 55 30L54 44C65 79 1 79 12 44Z"/>
@@ -83,10 +89,16 @@ export function initResidents() {
       <ellipse cx="32" cy="84" rx="23" ry="4" fill="#6c462f55" stroke="none"/>
       <path class="foot-a" d="M24 65l-1 16h7"/><path class="foot-b" d="M39 65l2 16h6"/>
       <g class="body-art">${person.ownArms ? '' : '<path d="M21 47l-10 12m30-10 11 10"/>'}${person.art}</g></svg>`;
+    const props = {
+      letter:'<rect x="23" y="43" width="31" height="20" rx="3" fill="#fff6d8"/><path d="M24 45l14 10 15-10"/>',
+      sketch:'<rect x="22" y="45" width="26" height="23" rx="3" fill="#fff6d8"/><path stroke="#53977b" d="M29 60l10-7"/><path stroke="#cc7438" stroke-width="5" d="M40 58l16-16"/>'
+    };
+    if (props[person.moment]) button.querySelector('svg').insertAdjacentHTML('beforeend',
+      `<g class="moment-prop">${props[person.moment]}</g>`);
     art.append(button);
-    const start = [5,3,3][index] ?? 0;
+    const start = [5,3,2][index] ?? 0;
     button.hidden = !start;
-    const actor = {button,person,index:start,dir:index===1?-1:1,wait:1+index,...position(person.path[start])};
+    const actor = {button,person,index:start,dir:index===1 || index===2 ? -1 : 1,wait:1+index,...position(person.path[start])};
     button.onclick = () => {
       speaker = actor;
       const portrait = button.querySelector('svg').cloneNode(true);
@@ -95,7 +107,8 @@ export function initResidents() {
       const name = document.createElement('strong');
       name.textContent = person.name;
       const line = document.createElement('span');
-      line.textContent = person.line;
+      line.textContent = button.dataset.moment ? person.aside :
+        document.documentElement.dataset.period==='night' ? person.night : person.line;
       bubble.replaceChildren(portrait, name, line);
       placeBubble();
       clearTimeout(timeout);
@@ -149,13 +162,19 @@ export function initResidents() {
       if (!paused) actor.wait-=dt;
       button.classList.toggle('walking',!paused && actor.wait<=0);
       if (paused || actor.wait>0) continue;
+      if (button.dataset.moment) delete button.dataset.moment;
       const [x,y]=person.path[actor.index+actor.dir];
       const dx=x-actor.x, dy=y-actor.y, distance=Math.hypot(dx,dy);
       const step=dt*person.speed;
       if(distance<=step){
         actor.x=x; actor.y=y;
         actor.index += actor.dir;
-        if (actor.index===0) arrive(actor);
+        if (actor.index===1 && actor.dir<0 && (!actor.visited || Math.random()<.68)) {
+          actor.visited=true;
+          button.dataset.moment=person.moment;
+          button.style.setProperty('--face',actor.x>400?-1:1);
+          actor.wait=person.moment==='sit' ? 10 : 5;
+        } else if (actor.index===0) arrive(actor);
         else if (actor.index===person.path.length-1) {
           actor.dir=-1; actor.wait=2+Math.random()*3;
         } else if(Math.random()<.3) actor.wait=1.4;

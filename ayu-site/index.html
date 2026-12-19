@@ -8,7 +8,7 @@
     </title>
     <link rel="stylesheet" href="./css/tokens.css">
     <link rel="stylesheet" href="./css/layout.css">
-    <link rel="stylesheet" href="./css/components.css?v=life1">
+    <link rel="stylesheet" href="./css/components.css?v=belt2">
     <link rel="stylesheet" href="./css/motion.css?v=bounce4">
     <link rel="stylesheet" href="./css/responsive.css?v=fit3">
     <link rel="stylesheet" href="./css/personality.css">
@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="./css/post-office.css?v=fit1">
     <link rel="stylesheet" href="./css/award-shelf.css?v=fish1">
     <link rel="stylesheet" href="./css/tower.css?v=sky2">
-    <link rel="stylesheet" href="./css/island-life.css?v=bake1">
+    <link rel="stylesheet" href="./css/island-life.css?v=seasons4">
   </head>
   <body>
     <!-- Loading screen and persistent site navigation. -->
@@ -77,14 +77,7 @@
           <button type="button" popovertarget="welcomeCode" popovertargetaction="hide">返回登机牌</button>
         </div>
         <div class="luggage" aria-hidden="true">
-          <div class="island-parade">
-            <img src="./assets/island-buildings/post-office.png" alt="">
-            <img src="./assets/island-buildings/bakery.png" alt="">
-            <img src="./assets/island-buildings/tower.png" alt="">
-            <img src="./assets/island-buildings/workshop.png" alt="">
-            <img src="./assets/island-buildings/market-stall.png" alt="">
-            <img src="./assets/island-buildings/blue-home.png" alt="">
-          </div>
+          <div class="island-parade"></div>
         </div>
         <p id="boardingMessage" role="status">登机牌已就绪，请确认登机</p>
         <div class="boarding-magnet">
@@ -461,7 +454,7 @@
     <footer class="footer">
       鱼骨岛 · Fishbone Island © 阿鱼 Ayu
     </footer>
-    <script type="module" src="./js/main.js?v=fire2">
+    <script type="module" src="./js/main.js?v=seasons4">
     </script>
     <dialog id="soundPanel" class="isle-panel" aria-labelledby="soundTitle">
       <form method="dialog"><button aria-label="关闭设置">×</button></form>
@@ -469,6 +462,10 @@
       <label>背景音乐<input type="checkbox" id="musicOn" checked></label>
       <label>海浪、鸟鸣与柴火声<input type="checkbox" id="shoreOn" checked></label>
       <label>音量<input type="range" id="isleVolume" value="32" min="0" max="100"></label>
+      <label>小岛时间<select id="islandTime" aria-label="小岛时间">
+        <option value="auto">跟随当地时间</option><option value="dawn">清晨</option>
+        <option value="day">白天</option><option value="dusk">黄昏</option><option value="night">夜晚</option>
+      </select></label>
       <label>减少小岛动画<input type="checkbox" id="quietMotion"></label>
       <p role="status">确认登机后播放，进入影院时自动淡出。</p>
     </dialog>

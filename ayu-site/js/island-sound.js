@@ -109,7 +109,7 @@ export function initIslandSound(){
     tide.connect(depth).connect(swell.gain);noise.connect(filter).connect(swell).connect(ocean);
     noise.start();tide.start();mix();setInterval(schedule,95);
   }
-  document.querySelector('#openSound').onclick=()=>panel.showModal();
+  document.querySelector('#openSound').onclick=()=>{start();panel.showModal();};
   document.querySelector('#confirmBoarding').addEventListener('click',start,{once:true});
   for(const field of fields) field.oninput=()=>{
     if(field===still) preference=still.checked;

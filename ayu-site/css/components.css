@@ -214,14 +214,13 @@
   mask:linear-gradient(90deg,transparent,#000 7% 93%,transparent),
        linear-gradient(black,black) bottom/100% 23px no-repeat;
 }
-.island-parade { position:relative; flex:0 0 144%; display:flex; align-items:end; animation:beltTravel 12s linear infinite; }
-/* Each row carries its own tread so the miniature buildings never slide on it. */
+.island-parade { position:relative; flex:0 0 144%; height:6px; animation:beltTravel 12s linear infinite; }
+/* The two tread sections loop seamlessly. */
 .island-parade::before {
   content:""; position:absolute; inset:auto 0 -8px; height:9px;
   background:linear-gradient(105deg,#47776b 5%,#b9e5cb 6% 11%,transparent 12%) left/4.166667% 100% repeat-x,
              linear-gradient(#52766a,#b5dec1 24%,#75b69f 60%,#407569);
 }
-.island-parade img { width:16.66667%; padding:0 1.35%; aspect-ratio:1.08; object-fit:contain; object-position:bottom; filter:drop-shadow(0 3px 2px #78481230); }
 .luggage::before {
   content:""; position:absolute; inset:auto 0 4px; height:17px;
   border:1px solid #815432; border-radius:12px;

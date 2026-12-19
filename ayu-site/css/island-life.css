@@ -79,6 +79,10 @@
   .isle-chat strong { font-size:13px; }
   .chat-portrait { width:41px; height:41px; top:-5px; left:-6px; }
 }
+/* Dawn, dusk and night artwork share a slightly lower screen than the daytime illustration. */
+.alternate-map .cinema-screen { left:11.96%; top:48.95%; width:5.8%; height:7.76%;
+  clip-path:polygon(0 23%,100% 0,100% 75%,0 100%); }
+.alternate-map .cinema-screen .isle-film { transform:skewY(-10deg) scaleY(.76); }
 .isle-film,.isle-film b { position:absolute; inset:0; display:block; }
 .isle-film { transform:skewY(-8.5deg) scaleY(.84); overflow:hidden; background:#bfe2ea; }
 .isle-film b { background:url('../assets/ayu-island-latest.jpg?v=5d50cefb') center / cover; opacity:0; }
@@ -95,3 +99,25 @@
 @keyframes visitPort { 0%,50%,90%,100%{opacity:0} 59%,80%{opacity:1} 90%{background-position:96% 5%} }
 .still-isle .arrival-cloud-reveal { display:none; }
 .still-isle #islandArt *, .still-isle #islandArt *::before,.still-isle #islandArt *::after { animation:none!important; transition:none!important; }
+#islandTime { font:inherit; color:#236352; background:#fff9e8; padding:7px; border:1px solid #d2bc90; border-radius:12px; }
+.isle-resident[data-moment] .body-art { transform-origin:32px 64px; }
+.isle-resident[data-moment=sit] .body-art { transform:translateY(7px) rotate(-9deg); }
+.isle-resident[data-moment=sit] .foot-a,.isle-resident[data-moment=sit] .foot-b { transform:translateY(6px) rotate(-64deg); }
+.isle-resident[data-moment=look] .body-art { transform:rotate(-16deg); }
+.isle-resident[data-moment=wave] .body-art>path:first-child { d:path("M21 47l-10 12m30-10 16-17"); }
+@media (prefers-reduced-motion:no-preference) {
+  .isle-resident[data-moment=sit] .foot-b { animation:dangle 2s ease-in-out infinite; }
+  .isle-resident[data-moment=wave] .body-art { animation:helloBear .8s ease-in-out 4; }
+  .isle-resident[data-moment=sniff] .body-art { animation:breadSniff 1.7s ease-in-out 2; }
+  .isle-resident[data-moment=letter] .body-art { animation:readLetter 2.4s ease-in-out 2; }
+  .isle-resident[data-moment=sketch] .body-art { animation:drawLeaf .72s ease-in-out 6; }
+  .isle-resident[data-moment=look] .body-art { animation:starWatch 4s ease-in-out infinite; }
+}
+@keyframes dangle { 50% {transform:translateY(6px) rotate(-22deg)} }
+@keyframes helloBear { 50% {transform:rotate(12deg)} }
+@keyframes breadSniff { 35%,70% {transform:translateY(-4px) rotate(-7deg)} 52% {transform:translateY(-1px)} }
+@keyframes readLetter { 35%,75% {transform:rotate(10deg) scaleY(.91)} }
+@keyframes drawLeaf { 50% {transform:rotate(6deg) scaleY(.96)} }
+@keyframes starWatch { 50% {transform:rotate(-5deg) translateY(-4px)} }
+.moment-prop { display:none; }
+.isle-resident[data-moment] .moment-prop { display:block; }
