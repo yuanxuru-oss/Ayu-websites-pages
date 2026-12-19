@@ -1,0 +1,227 @@
+/* Flight trail, chapter reveal, title reveal, and motion keyframes. */
+
+@keyframes patternDrift {
+  from {
+    transform: translate3d(-5px,-3px,0);
+  }
+  to {
+    transform: translate3d(5px,3px,0);
+  }
+}
+
+.flight-layer {
+  position: fixed;
+  z-index: 11;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.contrail-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity .18s ease,filter .18s ease;
+}
+
+.contrail-svg.visible {
+  opacity: 1;
+}
+
+.plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 116px;
+  height: 108px;
+  display: grid;
+  place-items: center;
+  transform: translate(-200px,-200px);
+  will-change: transform,opacity;
+  filter: drop-shadow(0 8px 5px rgba(91,74,43,.22));
+  opacity: 0;
+}
+
+.plane-body {
+  display: block;
+  width: 132px;
+  height: 118px;
+  max-width: none;
+  object-fit: contain;
+  font-size: 0;
+  line-height: 0;
+  transform: none;
+  filter: drop-shadow(0 2px 1px rgba(255,249,225,.3));
+}
+
+.loading-plane {
+  display: block;
+  width: 154px;
+  height: 136px;
+  object-fit: contain;
+  margin: 0 auto;
+  filter: drop-shadow(0 6px 4px rgba(91,74,43,.16));
+  animation: loadingFloat 1.7s ease-in-out infinite alternate;
+}
+
+@keyframes loadingFloat {
+  from {
+    transform: translateY(3px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+
+.contrail-svg.fading {
+  opacity: 0;
+  filter: blur(4px);
+  transition: opacity 2.05s ease-out,filter 2.05s ease-out;
+}
+
+.contrail-haze,.contrail-body,.contrail-wisp,.contrail-core {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.contrail-haze {
+  stroke: #b8d1d2;
+  filter: url(#airflowTexture);
+}
+
+.contrail-body {
+  stroke: #fffaf0;
+  filter: url(#airflowTexture);
+}
+
+.contrail-wisp {
+  stroke: #e9eeee;
+  filter: url(#trailBlur);
+}
+
+.contrail-core {
+  stroke: #fff5d7;
+  filter: url(#trailBlur);
+}
+
+.reveal-ready .chapter .copy,.reveal-ready .chapter .art {
+  opacity: 0;
+  transform: translateY(17px);
+  transition: opacity .68s ease,transform .68s cubic-bezier(.2,.65,.3,1);
+}
+
+.reveal-ready .chapter .art {
+  transition-delay: .12s;
+}
+
+.reveal-ready .chapter.is-visible .copy,.reveal-ready .chapter.is-visible .art {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-card {
+  transform: rotateZ(6deg);
+  perspective: 1000px;
+}
+
+.profile-card__flip {
+  display: block;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.profile-card[aria-pressed="true"] .profile-card__flip {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-card__flip { transition: transform .85s cubic-bezier(.22,1,.36,1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .building-sprite.is-active {
+    animation: buildingNudge .46s cubic-bezier(.24,.78,.36,1);
+  }
+}
+
+@keyframes buildingNudge {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  34% { opacity: 1; transform: translateY(-5px); }
+  63% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(-1px); }
+}
+
+.title-fragment {
+  display: inline-block;
+}
+
+@keyframes titleBlurReveal {
+  from {
+    filter: blur(4px);
+    opacity: 0;
+    transform: translate(12px,22px) skewY(3deg);
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title-motion-ready .title-fragment {
+  opacity: 0;
+}
+
+.title-motion-ready.title-revealed .title-fragment {
+  animation: titleBlurReveal 850ms cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(var(--title-part)*180ms);
+}
+
+/* Small entry-point feedback shares the existing motion layer. */
+@keyframes entryButtonBounce {
+  0%,100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-4px) scale(1.025); }
+  70% { transform: translateY(1px) scale(.99); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .action:focus-visible,.map-shortcut:focus-visible { animation: entryButtonBounce .45s ease-out; }
+  .action:active,.map-shortcut:active { transform: translateY(1px) scale(.97); }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .action:hover,.map-shortcut:hover { animation: entryButtonBounce .45s ease-out; }
+}
+
+@keyframes bakerySmokeRise {
+  0% { opacity:0; transform:translate(0,0) scale(.3); }
+  18% { opacity:.85; }
+  70% { opacity:.6; }
+  100% { opacity:0; transform:translate(50%,-240%) scale(1.7); }
+}
+@keyframes postEnvelopePop {
+  0% { opacity:0; transform:translate(-50%,10%) rotate(-12deg) scale(.3); }
+  25% { opacity:1; transform:translate(-50%,-125%) rotate(8deg) scale(1.08); }
+  45%,70% { opacity:1; transform:translate(-50%,-105%) rotate(-5deg) scale(1); }
+  100% { opacity:0; transform:translate(-30%,-170%) rotate(10deg) scale(.85); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .bakery-smoke.is-active i { animation:bakerySmokeRise 2.4s ease-out infinite; }
+  .bakery-smoke.is-active i:nth-child(2) { animation-delay:.8s; }
+  .bakery-smoke.is-active i:nth-child(3) { animation-delay:1.6s; }
+  .post-envelope.is-active svg { animation:postEnvelopePop 2.8s ease-in-out infinite; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .bakery-smoke.is-active i:first-child { opacity:.7; transform:translateY(-70%) scale(.8); }
+  .post-envelope.is-active svg { transform:translate(-50%,-105%); }
+}
+
+.plane-body { object-fit:contain; }

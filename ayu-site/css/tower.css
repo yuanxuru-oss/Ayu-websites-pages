@@ -1,0 +1,24 @@
+.tower-pan { display:none }
+#room[data-scene=tower] .tower-pan { display:block; position:absolute; inset:0; overflow:auto; scrollbar-width:none; overscroll-behavior:contain }
+.tower-scene { position:relative; width:max(100%,177.778dvh); height:100%; background:url(../assets/tower.jpg) center/100% 100% }
+#room .tower-scene button { position:absolute; translate:-50% -50%; background:none; border:0; padding:0; box-shadow:none; color:#fffad4; text-shadow:0 0 6px #f6bd4b,0 1px 4px #673413; font:32px Georgia }
+.tower-scene button:is(:hover,:focus-visible)::after { content:attr(aria-label); position:absolute; left:50%; top:50%; translate:-50% -150%; font:14px sans-serif; padding:6px 12px; background:#35223bcc; border-radius:20px; white-space:nowrap }
+@media(prefers-reduced-motion:no-preference){
+  #room[open] .tower-scene button { animation:bookHint 2s ease-in-out infinite alternate }
+}
+@media(max-aspect-ratio: 1/1){
+ .tower-pan::after { content:"左右滑动探索高光塔"; position:fixed; bottom:5%; left:50%; translate:-50%; padding:7px 15px; background:#312139a8; border-radius:22px; color:#fff7da; font-size:13px; pointer-events:none }
+}
+#towerPanel { width:min(92vw,660px); margin:auto; background:#fff5dc; color:#533727; border:3px double #c79954; border-radius:20px; padding:22px; max-height:86dvh; overscroll-behavior:contain }
+#towerPanel::backdrop { background:#21152c99; backdrop-filter:blur(4px) }
+#towerPanel form { float:right; position:sticky; top:0; z-index:1 }
+#towerPanel button { border:1px solid #bd9658; background:#fff8e7; color:#58365d; border-radius:20px; padding:9px 14px; cursor:pointer; margin:2px }
+#towerPanel h2 { margin:0 0 18px }
+#towerPanel article { padding:14px 0; line-height:1.7; border-top:1px solid #bd965866 }
+#towerPanel article b { display:block; font-size:14px; color:#93532c }
+
+#towerPanel[data-view="观星"] {background:#121212;color:#eee;padding:10px;overflow:hidden}
+#towerPanel[data-view="观星"] h2 {display:none}
+#towerPanel[data-view="观星"] form {position:absolute;top:8px;right:8px}
+#towerPanel[data-view="观星"] button {background:#19191988;color:white;border:none}
+#towerPanel iframe {width:100%;height:min(74dvh,640px);display:block;border:0}

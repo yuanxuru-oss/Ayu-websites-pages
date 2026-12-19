@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 143" fill="none" stroke="#fffaf0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<title>想做却不敢做的事，你一定要做。</title>
+<defs>
+<g id="do">
+<path d="M8 3Q6 10 1 15M5 11L5 26M8 11L18 8M13 3L12 16M9 16L10 23M10 16L16 14L15 21L10 22M23 2Q22 8 17 14M21 10L29 7M26 10Q24 20 16 26M19 14Q24 23 31 25"/>
+</g>
+</defs>
+<g transform="translate(5 4) rotate(-5)">
+<path d="M2 10L15 7M9 2L8 19M8 10L1 18M10 11L14 14M17 6L18 17M17 6L26 4L25 17L18 17M18 10L23 9M19 14L23 13M5 21L2 26M10 20Q11 29 24 25L23 22M15 19L18 21M26 19L30 22"/>
+<use href="#do" transform="translate(34 2) rotate(4)"/>
+<path transform="translate(71 3)" d="M3 9L15 7M9 3L9 14M1 16L16 13M9 15L3 24L14 21L12 18L16 23M19 6L20 31M19 6L28 4Q29 23 23 17"/>
+</g>
+<g transform="translate(3 52) rotate(-2)">
+<path d="M1 7Q13 6 27 3M17 6Q13 15 1 21M15 12L14 29M19 13L29 20"/>
+<path transform="translate(34 -3)" d="M4 5L13 3L10 9M1 11L17 8M5 11L5 24M5 15L11 13M6 19L11 17M1 25L16 20M13 10L13 29M23 2L17 14M21 10L30 8M26 10Q24 22 16 27M18 15Q23 24 31 26"/>
+<use href="#do" transform="translate(69 0) rotate(-4)"/>
+<path transform="translate(105 -1)" d="M10 1L5 9M3 8L4 25M4 9L13 7L12 23L5 24M5 17L10 15M21 1L15 13M19 9L29 6Q30 21 26 28L21 24M18 14L22 18"/>
+<path transform="translate(140 -4)" d="M2 7L28 4M7 10L8 14L23 12L24 8L7 10M5 17L24 14L23 23L6 25M1 21L30 18M15 1Q17 19 15 33L10 28M182 20"/>
+<path d="M183 20L180 26"/>
+</g>
+<g transform="translate(6 101) rotate(-1)">
+<path d="M9 2L1 15M6 10L6 26M18 2L12 12M16 9L29 6L26 11M21 12L20 29L16 25M15 16L10 23M25 16L30 21"/>
+<path stroke-width="2.2" d="M36 16Q43 17 61 12"/>
+<path transform="translate(67 -3)" d="M13 1L16 4M4 8L2 14M5 8L28 6L25 11M9 14L23 12M16 14L16 25M17 20L23 18M9 19L2 30M8 22Q16 29 32 27"/>
+<path transform="translate(103 1)" d="M2 5L28 2M4 9L6 15L26 13L27 6L5 9M12 5L12 14M20 4L18 13M1 20L30 17M15 14L9 23Q21 24 28 29M22 18Q17 27 3 29"/>
+<use href="#do" transform="translate(139 -2) rotate(3)"/>
+<circle cx="181" cy="23" r="2.6"/>
+</g>
+</svg>

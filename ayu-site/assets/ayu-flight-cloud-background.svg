@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="4870" viewBox="0 0 1440 4870" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9eef1"/>
+      <stop offset="17%" stop-color="#dcefe9"/>
+      <stop offset="35%" stop-color="#eef1e4"/>
+      <stop offset="49%" stop-color="#f3e9e4"/>
+      <stop offset="63%" stop-color="#f2ebdf"/>
+      <stop offset="77%" stop-color="#e4eee3"/>
+      <stop offset="91%" stop-color="#d3e9e1"/>
+      <stop offset="100%" stop-color="#c8e2cb"/>
+    </linearGradient>
+    <linearGradient id="cloudBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7fbf3" stop-opacity=".8"/>
+      <stop offset=".52" stop-color="#e9f6f1" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#c9e5e6" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="cloudRose" x1="0" y1="0" x2="1" y2=".35">
+      <stop offset="0" stop-color="#f7e6dc" stop-opacity=".1"/>
+      <stop offset=".45" stop-color="#edcfce" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#fff2dc" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="cloudCream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8e5" stop-opacity=".1"/>
+      <stop offset=".55" stop-color="#fff9ec" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#eee6ce" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="mintOpening" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cbe6d5" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#bfdfc1" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#e3edcc" stop-opacity=".18"/>
+    </linearGradient>
+    <filter id="softCloud" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="softHaze" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <linearGradient id="cloudFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".16" stop-color="white" stop-opacity=".46"/><stop offset=".40" stop-color="white" stop-opacity=".94"/><stop offset=".64" stop-color="white" stop-opacity=".78"/><stop offset=".86" stop-color="white" stop-opacity=".35"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="cloudFadeMask"><rect width="100%" height="100%" fill="url(#cloudFade)"/></mask>    <pattern id="paperGrain" width="67" height="81" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="16" r="1.1" fill="#9b9d7e" opacity=".10"/>
+      <circle cx="48" cy="31" r=".9" fill="#fffdf1" opacity=".42"/>
+      <circle cx="28" cy="67" r="1" fill="#a8a184" opacity=".10"/>
+      <path d="M57 7l4 1M12 48l5-.7M37 54l3 1" stroke="#fffdf3" stroke-width="1" opacity=".22"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="4870" fill="url(#sky)"/>
+  <!-- soft paper light, not a hard section break -->
+  <ellipse cx="1130" cy="520" rx="440" ry="290" fill="#fff8df" opacity=".20"/>
+  <ellipse cx="310" cy="1660" rx="480" ry="300" fill="#d8ece5" opacity=".32"/>
+  <ellipse cx="1110" cy="2570" rx="520" ry="300" fill="#f3deda" opacity=".31"/>
+  <ellipse cx="340" cy="3570" rx="520" ry="360" fill="#d3e8df" opacity=".34"/>
+  <ellipse cx="1080" cy="4300" rx="560" ry="330" fill="url(#mintOpening)"/>
+
+  <!-- first high cloud bank: airy, open center for the welcome copy -->
+  <g fill="url(#cloudBlue)" opacity=".72" mask="url(#cloudFadeMask)">
+    <path d="M-120 690C45 590 94 650 185 610C275 555 357 610 426 660C514 590 604 620 679 682C770 617 878 625 954 676C1065 580 1153 613 1222 654C1322 582 1424 622 1538 676L1538 940C1418 895 1320 929 1228 887C1120 939 1038 915 941 887C840 950 749 912 668 886C561 936 474 906 392 875C292 942 195 902 111 876C25 923-40 901-120 870Z"/>
+  </g>
+  <path d="M-80 829C117 782 221 839 354 811S596 821 729 805s254 46 375 4 218-2 356 16" fill="none" stroke="#fffdf3" stroke-width="17" opacity=".24"/>
+
+  <!-- second cloud sea: layered quiet mint-white ribbons -->
+  <g fill="url(#cloudCream)" opacity=".69" mask="url(#cloudFadeMask)">
+    <path d="M-100 1460C42 1390 117 1437 208 1397C294 1345 371 1381 448 1439C536 1377 610 1395 685 1447C765 1384 852 1387 919 1437C1009 1374 1110 1399 1178 1448C1284 1380 1409 1407 1530 1456L1530 1668C1416 1638 1329 1662 1230 1627C1132 1677 1045 1652 955 1621C858 1677 774 1647 687 1616C581 1661 495 1638 399 1607C302 1661 222 1631 130 1605C45 1644-26 1622-100 1600Z"/>
+  </g>
+  <g fill="#cfe9e7" opacity=".24">
+    <ellipse cx="104" cy="1510" rx="280" ry="88"/><ellipse cx="1280" cy="1578" rx="310" ry="92"/><ellipse cx="762" cy="1396" rx="210" ry="56"/>
+  </g>
+
+  <!-- warm pastel cloud passage for the creative/work chapter -->
+  <g fill="url(#cloudRose)" opacity=".74" mask="url(#cloudFadeMask)">
+    <path d="M-130 2200C10 2135 88 2183 171 2141C264 2082 353 2126 427 2186C511 2117 605 2151 676 2199C763 2126 848 2140 924 2190C1007 2129 1092 2143 1170 2190C1279 2129 1392 2154 1546 2210L1546 2455C1434 2417 1340 2447 1248 2407C1144 2465 1051 2428 964 2402C859 2457 764 2422 678 2396C573 2450 477 2416 392 2394C294 2447 209 2413 118 2390C25 2434-54 2403-130 2381Z"/>
+  </g>
+  <path d="M-70 2322C83 2293 208 2344 343 2310S580 2299 720 2330s242 13 380-19 238-18 354 8" fill="none" stroke="#fffaf0" stroke-width="19" opacity=".34"/>
+  <ellipse cx="720" cy="2510" rx="700" ry="115" fill="#f2e0d5" opacity=".18"/>
+
+  <!-- quiet cream/gold break for highlights; transparent cloud edges -->
+  <g fill="url(#cloudCream)" opacity=".64" mask="url(#cloudFadeMask)">
+    <path d="M-90 2945C32 2878 124 2910 203 2871C290 2824 377 2860 451 2912C531 2848 616 2871 687 2919C780 2847 860 2868 933 2916C1037 2852 1120 2877 1199 2918C1297 2863 1412 2881 1532 2935L1532 3160C1430 3122 1337 3151 1243 3112C1144 3158 1050 3135 956 3104C860 3160 771 3132 678 3101C579 3156 488 3124 396 3097C300 3150 212 3121 120 3092C35 3130-34 3115-90 3088Z"/>
+  </g>
+  <ellipse cx="1240" cy="3045" rx="330" ry="138" fill="#f4dcb2" opacity=".19"/>
+  <ellipse cx="197" cy="3110" rx="330" ry="125" fill="#e5e8c7" opacity=".28"/>
+
+  <!-- descent: clouds open into the island's mint-green world -->
+  <g fill="url(#cloudBlue)" opacity=".68" mask="url(#cloudFadeMask)">
+    <path d="M-110 3710C2 3650 97 3670 184 3632C272 3584 362 3610 432 3660C520 3594 605 3623 683 3667C777 3599 871 3616 942 3669C1031 3608 1116 3628 1192 3672C1302 3612 1419 3646 1538 3693L1538 3890C1424 3857 1338 3884 1243 3849C1134 3897 1044 3873 954 3843C856 3895 764 3869 675 3841C574 3892 486 3867 395 3836C298 3890 204 3860 117 3834C23 3870-51 3850-110 3824Z"/>
+  </g>
+  <path d="M-80 3780C54 3740 164 3800 297 3767S536 3758 668 3785s247 30 373-7 234-21 385 9" fill="none" stroke="#fffdf4" stroke-width="18" opacity=".31"/>
+  <ellipse cx="741" cy="4145" rx="790" ry="430" fill="#b8dba9" opacity=".17"/>
+  <path d="M-100 4580C116 4497 218 4567 368 4529C508 4493 591 4550 719 4515C871 4473 1002 4556 1140 4518C1255 4488 1380 4517 1540 4470L1540 4920H-100Z" fill="#b9d8a9" opacity=".10"/>
+
+  <!-- subtle paper tooth, deliberately sparse -->
+  <rect width="1440" height="4870" fill="url(#paperGrain)" opacity=".46"/>
+</svg>

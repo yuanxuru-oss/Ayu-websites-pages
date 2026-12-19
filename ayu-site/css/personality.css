@@ -1,0 +1,187 @@
+/* A typographic introduction with decorative illustrations embedded in its lines. */
+.personality-chapter {
+  position: relative;
+  min-height: 110svh;
+  display: grid;
+  place-items: center;
+  padding: 130px 15vw 120px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 50%,rgba(255,250,232,.68),transparent 72%);
+}
+.personality-copy { position: relative; z-index: 2; width: min(100%,1000px); }
+.personality-copy h2 {
+  margin: 0;
+  font-family: Impact,"Arial Narrow","Helvetica Neue",sans-serif;
+  font-size: clamp(56px,7.2vw,104px);
+  font-weight: 900;
+  line-height: .97;
+  letter-spacing: -.035em;
+  color: #794f27;
+}
+.personality-line { display: flex; align-items: center; gap: .13em; min-height: 1em; flex-wrap: wrap; }
+.personality-word { font: inherit; white-space: nowrap; }
+.personality-copy h2 { display: grid; gap: .035em; }
+.personality-note {
+  margin: 30px 0 0;
+  color: #725d42;
+  font: 700 14px/1.6 "Nunito",sans-serif;
+}
+.personality-stickers { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.personality-sticker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.35em;
+  width: 1.35em;
+  height: .94em;
+  pointer-events: none;
+  border: 2px solid rgba(121,79,39,.18);
+  border-radius: 24%;
+  box-shadow: 5px 7px 0 rgba(114,93,66,.09);
+  transform: rotate(var(--tilt));
+}
+.personality-sticker svg { width: 84%; height: 84%; overflow: visible; }
+.personality-sticker--spark {
+  --tilt: 3deg;
+  background: #f7cd67; color: #794f27;
+  font-family: Georgia,serif;
+  line-height: 1;
+}
+.personality-sticker--cloud {
+  --tilt: -3deg;
+  position: relative;
+  isolation: isolate;
+  background: #b9d9c7;
+}
+.personality-sticker--coffee { --tilt: -3deg; background: #82bdb0; }
+.personality-sticker--bread { --tilt: 3deg; background: #f7d889; }
+.personality-motion-ready .personality-line {
+  opacity: var(--line-opacity,0);
+  transform-origin: 0 100%;
+  transform: translateX(var(--line-offset,36px)) skewX(var(--line-skew,-10deg)) scaleY(var(--line-scale,.94));
+  will-change: transform,opacity;
+}
+.personality-motion-ready .personality-sticker {
+  opacity: var(--sticker-opacity,0);
+  transform: translate(var(--sticker-offset,100px),var(--sticker-rise,-30px)) rotate(var(--sticker-rotation,20deg)) scale(var(--sticker-scale,1.15));
+  will-change: transform,opacity;
+}
+.personality-chapter.is-visible .coffee-steam { animation: coffeeSteam 2.8s ease-in-out infinite; }
+@keyframes coffeeSteam {
+  0%,100% { opacity: .45; transform: translateY(3px); }
+  50% { opacity: 1; transform: translateY(-4px); }
+}
+/* Animate the illustration inside each inline tile independently of its entrance. */
+.personality-sticker { overflow: hidden; }
+.personality-sticker video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+}
+.personality-line--curious { position: relative; }
+.personality-line--curious::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -.04em;
+  width: .34em;
+  height: .035em;
+  border-radius: 99px;
+  background: linear-gradient(90deg,#19c8b9,#f7cd67);
+  opacity: 0;
+}
+.personality-ayu {
+  position: relative;
+  display: block;
+  flex: 0 0 1em;
+  width: 1em;
+  height: 1em;
+  margin-left: .08em;
+  align-self: flex-end;
+  overflow: visible;
+}
+.personality-ayu img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 3px 2px rgba(114,93,66,.15));
+  transform-origin: 50% 90%;
+}
+.personality-ayu i {
+  position: absolute;
+  z-index: 1;
+  color: #e5a936;
+  font: 900 .19em/1 Georgia,serif;
+  font-style: normal;
+  opacity: 0;
+}
+.personality-ayu i:first-of-type { top: 3%; right: 8%; }
+.personality-ayu i:last-of-type { top: 31%; left: 0; }
+.personality-chapter.is-visible .personality-line--curious::after {
+  animation: personalityCuriosityScan 3.8s ease-in-out infinite;
+}
+.personality-chapter.is-visible .personality-sticker--bread svg {
+  transform-origin: 50% 85%;
+  animation: personalityBreadRise 3.8s ease-in-out infinite;
+}
+.personality-chapter.is-visible .personality-ayu img {
+  animation: personalityAyuFloat 3.4s ease-in-out infinite;
+}
+.personality-chapter.is-visible .personality-ayu i {
+  animation: personalityMagicTwinkle 2s ease-in-out infinite;
+}
+.personality-chapter.is-visible .personality-ayu i:last-of-type {
+  animation-delay: -1s;
+}
+.personality-chapter.is-visible .coffee-steam { animation: none; }
+.personality-chapter.is-visible .coffee-steam path {
+  animation: personalitySteamRise 1.8s ease-out infinite;
+}
+.personality-chapter.is-visible .coffee-steam path:nth-child(2) { animation-delay: -.6s; }
+.personality-chapter.is-visible .coffee-steam path:nth-child(3) { animation-delay: -1.2s; }
+@keyframes personalityCuriosityScan {
+  0%,12% { left: 0; opacity: 0; }
+  24%,74% { opacity: .9; }
+  88%,100% { left: calc(100% - .34em); opacity: 0; }
+}
+@keyframes personalityAyuFloat {
+  0%,100% { transform: translateY(2px) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+@keyframes personalityMagicTwinkle {
+  0%,100% { opacity: .15; transform: scale(.65) rotate(-12deg); }
+  48% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+}
+@keyframes personalityBreadRise {
+  0%,100% { transform: translateY(2%) scale(.98,.93); filter: drop-shadow(0 0 0 rgba(229,146,102,0)); }
+  52%,72% { transform: translateY(-3%) scale(1.02,1.05); filter: drop-shadow(0 0 5px rgba(229,146,102,.42)); }
+}
+@keyframes personalitySteamRise {
+  0% { opacity: 0; transform: translate(0,15px) scaleX(.7); }
+  25% { opacity: .95; }
+  100% { opacity: 0; transform: translate(7px,-20px) scaleX(1.2); }
+}
+@media(max-width:760px) {
+  .personality-chapter { min-height: 100svh; padding: 120px 34px 110px; }
+  .personality-copy h2 { font-size: clamp(32px,8.8vw,65px); }
+    .personality-note { font-size: 12px; max-width: 240px; }
+  .personality-sticker { border-radius: 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .personality-motion-ready .personality-line { opacity: 1; transform: none; }
+  .personality-motion-ready .personality-sticker { opacity: 1; transform: rotate(var(--tilt)); }
+  .personality-chapter.is-visible .coffee-steam { animation: none; }
+  .personality-chapter.is-visible .personality-sticker svg,
+  .personality-chapter.is-visible .personality-line--curious::after,
+  .personality-chapter.is-visible .personality-ayu img,
+  .personality-chapter.is-visible .personality-ayu i,
+  .personality-chapter.is-visible .personality-sticker--bread svg,
+  .personality-chapter.is-visible .coffee-steam path { animation: none; }
+  .personality-chapter.is-visible .personality-line--curious::after,
+  .personality-chapter.is-visible .personality-ayu i { opacity: .75; }
+}

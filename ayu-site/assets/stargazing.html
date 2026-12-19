@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN" data-active="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>粒子连线 · 灰度动效</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#121212;color:#eee;font-family:Arial,"Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:4px}button{touch-action:manipulation}img{max-width:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}#stage{position:absolute;inset:0 0 30px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px;isolation:isolate}#demo-controls{position:absolute;bottom:0;left:0;right:0;height:30px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:10px;color:#999;z-index:99;background:#121212}#replay{border:0;padding:4px 6px;background:transparent;color:inherit;font-size:10px}html[data-preview="thumbnail"] #replay{display:none}html[data-active="false"] *{animation-play-state:paused!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}}@media(max-width:380px){#stage{padding:18px}}
+#stage{padding:0}.network-canvas{height:100%;width:100%;display:block;touch-action:none}
+#demo-controls{display:none!important}#stage{inset:0;padding:0}canvas{touch-action:none}</style></head><body><main id="stage" aria-label="粒子连线"><canvas class="network-canvas" aria-label="漂移粒子与距离连线"></canvas></main><div id="demo-controls"><span>移动指针 · 看距离如何改变连线</span><button id="replay" type="button" aria-label="重播效果">重播</button></div><script>(function clientRuntime(setup,art){
+  'use strict';
+  const root=document.querySelector('#stage');
+  const query=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
+  all('[data-art]').forEach(el=>{el.src=art(Number(el.dataset.art));el.draggable=false;});
+  const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+  let active=true,requestedActive=true,disposed=false,raf=0,last=0,clock=0,restartHandler=null,restartCleanup=null;
+  const timers=new Set(),intervals=new Set(),animations=new Set(),loops=new Set(),listeners=[];
+  const on=(el,event,handler,options)=>{if(!el)return;el.addEventListener(event,handler,options);listeners.push(()=>el.removeEventListener(event,handler,options));};
+  function clearScheduled(){for(const id of timers)clearTimeout(id);timers.clear();for(const id of intervals)clearInterval(id);intervals.clear();}
+  function tick(now){raf=0;if(!active||disposed||motionQuery.matches)return;const dt=Math.min(.04,last?(now-last)/1000:0);last=now;clock+=dt;for(const fn of loops)fn(clock,dt);if(loops.size)raf=requestAnimationFrame(tick);}
+  function loop(fn){loops.add(fn);fn(clock,0);if(active&&!raf&&!motionQuery.matches)raf=requestAnimationFrame(tick);return()=>loops.delete(fn);}
+  function animate(el,frames,options={}){
+    if(!el)return null;
+    const opt=typeof options==='number'?{duration:options}:{...options};
+    if(motionQuery.matches){opt.duration=1;opt.delay=0;opt.iterations=1;}
+    const animation=el.animate(frames,opt);animations.add(animation);
+    animation.addEventListener('finish',()=>animations.delete(animation),{once:true});
+    animation.addEventListener('cancel',()=>animations.delete(animation),{once:true});
+    if(!active)animation.pause();return animation;
+  }
+  function replay(){clearScheduled();restartCleanup?.();restartCleanup=null;for(const a of animations)a.cancel();animations.clear();if(restartHandler){const result=restartHandler();if(typeof result==='function')restartCleanup=result;}}
+  function setActive(value,remember=true){if(remember)requestedActive=Boolean(value);value=Boolean(value)&&!document.hidden;if(active===value)return;active=value;document.documentElement.dataset.active=String(active);if(active){last=0;for(const a of animations)a.play();replay();if(loops.size&&!motionQuery.matches&&!raf)raf=requestAnimationFrame(tick);}else{clearScheduled();cancelAnimationFrame(raf);raf=0;for(const a of animations)a.pause();}}
+  const api={root,q:query,qa:all,on,animate,loop,art,clamp:(v,min,max)=>Math.max(min,Math.min(max,v)),get reduced(){return motionQuery.matches;},later(fn,ms){if(!active)return 0;const id=setTimeout(()=>{timers.delete(id);if(active&&!disposed)fn();},ms);timers.add(id);return id;},every(fn,ms){if(!active||motionQuery.matches)return 0;const id=setInterval(()=>{if(active&&!disposed)fn();},ms);intervals.add(id);return id;},restart(fn){restartHandler=fn;replay();}};
+  let cleanup=setup(api);
+  root.dataset.ready='true';
+  on(document.querySelector('#replay'),'click',()=>{setActive(true);replay();});
+  on(window,'message',event=>{if(event.source!==parent)return;if(event.data?.type==='preview-active')setActive(event.data.active);});
+  on(document,'visibilitychange',()=>setActive(requestedActive,false));
+  on(motionQuery,'change',()=>{cancelAnimationFrame(raf);raf=0;replay();if(active&&loops.size&&!motionQuery.matches)raf=requestAnimationFrame(tick);});
+  on(window,'pagehide',()=>{disposed=true;clearScheduled();cancelAnimationFrame(raf);for(const a of animations)a.cancel();restartCleanup?.();if(typeof cleanup==='function')cleanup();listeners.forEach(fn=>fn());});
+})(function(api) {
+      const canvas=api.q('canvas'),ctx=canvas.getContext('2d');let w=300,h=180,px=.5,py=.5,hover=false,time=0;
+      const nodes=Array.from({length:27},(_,i)=>({x:((i*67+19)%281)/281,y:((i*89+37)%173)/173,vx:Math.sin(i*3.1)*.015,vy:Math.cos(i*1.9)*.02}));
+      const draw=()=>{ctx.clearRect(0,0,w,h);const all=hover?[...nodes,{x:px,y:py,pointer:true}]:nodes;const distance=Math.min(w,h)*.48;for(let i=0;i<all.length;i++){const a=all[i];for(let j=i+1;j<all.length;j++){const b=all[j],d=Math.hypot((a.x-b.x)*w,(a.y-b.y)*h);if(d<distance){ctx.strokeStyle=`rgba(220,220,220,${(1-d/distance)*((a.pointer||b.pointer) ? .65 : .25)})`;ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(a.x*w,a.y*h);ctx.lineTo(b.x*w,b.y*h);ctx.stroke();}}ctx.fillStyle=a.pointer?'#fff':'#bbb';ctx.beginPath();ctx.arc(a.x*w,a.y*h,a.pointer?3:1.6,0,Math.PI*2);ctx.fill();}};
+      const size=()=>{const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.max(1,w*dpr);canvas.height=Math.max(1,h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();};
+      const point=(x,y)=>{hover=true;px=x;py=y;if(api.reduced)draw();};
+      api.on(canvas,'pointermove',e=>{const r=canvas.getBoundingClientRect();point((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);});
+      api.on(canvas,'pointerleave',()=>{hover=false;if(api.reduced)draw();});
+      api.on(window,'message',e=>{if(e.source===parent&&e.data?.type==='preview-pointer')point(e.data.x,e.data.y);});
+      const resize=new ResizeObserver(size);resize.observe(canvas);size();
+      api.loop((t,dt)=>{time+=dt;for(const n of nodes){n.x+=n.vx*dt;n.y+=n.vy*dt;if(n.x<0||n.x>1)n.vx*=-1;if(n.y<0||n.y>1)n.vy*=-1;n.x=api.clamp(n.x,0,1);n.y=api.clamp(n.y,0,1);}draw();});
+      api.restart(()=>{time=0;draw();});return()=>resize.disconnect();
+    },function grayArt(index=0){
+  const pictures=[
+    '<rect x="76" y="70" width="208" height="330" rx="104" fill="#6b6b6b"/><rect x="107" y="103" width="146" height="297" rx="73" fill="#dedede"/><path d="M0 352H360V440H0" fill="#b0b0b0"/><path d="M107 352h146l65 88H42z" fill="#eeeeee"/>',
+    '<path d="m100 136 130-60 62 58-130 70z" fill="#ececec"/><path d="m100 136 62 68v208l-62-70z" fill="#999"/><path d="m162 204 130-70v211l-130 67z" fill="#555"/><path d="m162 412 130-67 68 38-120 57z" fill="#bbb"/>',
+    '<path d="M0 365h70v-50h55v-50h55v-50h55v-50h55v-50h70v325H0z" fill="#777"/><path d="M0 365h70m0-50h55m0-50h55m0-50h55m0-50h55m0-50h70" stroke="#f6f6f6" stroke-width="9"/>',
+    '<ellipse cx="190" cy="351" rx="119" ry="29" fill="#aaa"/><circle cx="173" cy="224" r="112" fill="url(#sphere)"/>',
+    Array.from({length:10},(_,i)=>`<path d="M${i*45-65} 440V${140-i*9}L${i*45+25} ${84-i*9}V440" fill="${i%2?'#c5c5c5':'#878787'}"/>`).join(''),
+    '<ellipse cx="183" cy="377" rx="132" ry="31" fill="#bbb"/><rect x="105" y="95" width="148" height="276" fill="url(#column)"/><ellipse cx="179" cy="95" rx="74" ry="28" fill="#eee"/><ellipse cx="179" cy="371" rx="74" ry="28" fill="url(#column)"/>'
+  ];
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440"><defs><linearGradient id="sphere" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fafafa"/><stop offset=".5" stop-color="#aaa"/><stop offset="1" stop-color="#262626"/></linearGradient><linearGradient id="column"><stop stop-color="#555"/><stop offset=".4" stop-color="#ddd"/><stop offset=".65" stop-color="#eee"/><stop offset="1" stop-color="#666"/></linearGradient></defs><rect width="360" height="440" fill="#e4e4e4"/>${pictures[Math.abs(index)%pictures.length]}</svg>`);
+});</script></body></html>

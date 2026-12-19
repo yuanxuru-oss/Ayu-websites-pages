@@ -1,0 +1,245 @@
+/* Viewport adaptations and reduced-motion preferences. */
+
+@media (max-width:900px) {
+  .main-nav a {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+  .identity {
+    font-size: 12px;
+  }
+  .topbar {
+    gap: 10px;
+  }
+}
+
+@media (max-width:760px) {
+  body::before {
+    opacity: .14;
+    background-size: 62px 62px,124px 124px;
+  }
+
+  .topbar {
+    padding: 12px 15px;
+    gap: 8px;
+  }
+  .main-nav {
+    display: none;
+  }
+  .mobile-menu {
+    display: block;
+  }
+  .mobile-menu summary {
+    padding: 9px 10px;
+  }
+  .progress-rail {
+    right: 10px;
+    padding: 10px 7px;
+    gap: 9px;
+  }
+  .identity {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .identity .symbol {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+  .map-shortcut {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+  .hero {
+    padding: 115px 25px 100px;
+  }
+  .chapter {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    min-height: 95svh;
+    padding: 110px 28px 70px;
+  }
+  .chapter .art {
+    height: 270px;
+    min-height: 270px;
+  }
+  .chapter .profile-art {
+    height: 340px;
+    min-height: 340px;
+  }
+  .chapter--profile {
+    gap: 0;
+    min-height: 104svh;
+    padding: 128px 18px 72px;
+  }
+  .chapter--profile h2 {
+    font-size: clamp(48px,11.8vw,76px);
+    line-height: 1.12;
+  }
+  .chapter--profile .profile-art {
+    height: 350px;
+    min-height: 350px;
+    margin-top: 24px;
+  }
+  .chapter--profile .profile-intro {
+    margin-top: 12px;
+    padding-inline: 12px;
+  }
+  .profile-card {
+    width: 178px;
+    padding: 24px 18px;
+  }
+  .profile-card__portrait {
+    width: 78px;
+    height: 78px;
+  }
+  .profile-card__name {
+    margin-top: 11px;
+    font-size: 28px;
+  }
+  .profile-card__caption {
+    font-size: 14px;
+  }
+  .profile-card__corner {
+    font-size: 23px;
+  }
+  .postcard {
+    width: 180px;
+    height: 210px;
+  }
+  .postcard:nth-child(2) {
+    transform: translate(50px,18px) rotate(8deg);
+  }
+  .award-art {
+    width: 150px;
+    height: 190px;
+    font-size: 76px;
+  }
+  .arrival {
+    padding: 105px 12px 55px;
+  }
+  .island-stage {
+    border-width: 5px;
+    overflow: auto;
+  }
+  .arrival-foot {
+    padding: 0 14px;
+  }
+
+  .island-stage img {
+    width: 100%;
+    max-width: 100%;
+  }
+  .island-stage .runway {
+    display: block;
+    border-width: 2px;
+  }
+  .island-stage .runway-label {
+    display: none;
+  }
+
+  .social-rail {
+    top: auto;
+    right: auto;
+    bottom: 14px;
+    left: 50%;
+    display: flex;
+    gap: 8px;
+    transform: translateX(-50%);
+  }
+  .social-rail a {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: rgba(255,250,232,.86);
+  }
+  .social-rail svg {
+    width: 19px;
+    height: 19px;
+  }
+  .hero h1 {
+    font-size: clamp(38px,12vw,52px);
+    line-height: 1.08;
+  }
+
+  .plane {
+    width: 68px;
+    height: 66px;
+  }
+  .plane-body {
+    width: 78px;
+    height: 70px;
+  }
+  .loading-plane {
+    width: 126px;
+    height: 112px;
+  }
+  .building-tip {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width:380px) {
+  .identity {
+    font-size: 11px;
+  }
+  .identity .symbol {
+    width: 27px;
+    height: 27px;
+  }
+  .map-shortcut {
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+  .mobile-menu summary {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .arrival-cloud-reveal {
+    display: none;
+  }
+
+  body::before {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+  *,*:before,*:after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .flight-layer {
+    display: none;
+  }
+  .loading {
+    display: none;
+  }
+
+  .title-motion-ready .title-fragment {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none !important;
+  }
+
+  .loading-plane {
+    animation: none;
+  }
+  .reveal-ready .chapter .copy,.reveal-ready .chapter .art {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .building-sprite.is-active {
+    animation: none;
+  }
+  .profile-card {
+    transform: none;
+  }
+}

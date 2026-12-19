@@ -1,0 +1,90 @@
+/* Brand tokens, font loading, browser reset, and page canvas. */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap');
+
+:root {
+  --mint: #19c8b9;
+  --yellow: #f7cd67;
+  --orange: #e59266;
+  --cream: #f7f3df;
+  --paper: #fffdf1;
+  --ink: #725d42;
+  --title: #794f27;
+  --line: #c4b89e;
+  --blue: #9ed7dc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  background-color: #d9eef1;
+  background-image: url("../assets/ayu-flight-cloud-background.svg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: "Nunito","Noto Sans SC","Microsoft YaHei",sans-serif;
+  overflow-x: hidden;
+}
+
+/* Match the intended 110% desktop viewing scale without browser zoom. */
+@media (min-width: 761px) {
+  body {
+    zoom: 1.1;
+  }
+}
+
+button,a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+h1,h2,p {
+  margin: 0;
+}
+
+::selection {
+  background: #f7cd67;
+}
+
+body:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .07;
+  background-image: radial-gradient(ellipse at 13% 17%,rgba(255,255,245,.6) 0 1px,transparent 1.8px),radial-gradient(ellipse at 71% 42%,rgba(120,150,111,.35) 0 .8px,transparent 1.5px),repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 5px);
+  background-size: 37px 41px,53px 47px,100% 100%;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .24;
+  background-image: radial-gradient(circle,rgba(72,169,202,.22) 0 1.5px,transparent 4px),radial-gradient(circle,transparent 0 8px,rgba(25,200,185,.10) 9px 10px,transparent 12px);
+  background-size: 54px 54px,108px 108px;
+  background-position: 0 0,27px 27px;
+  animation: patternDrift 30s ease-in-out infinite alternate;
+}
+
+

@@ -1,0 +1,92 @@
+.post-desk { display:none; }
+#room[data-scene="post-office"] .post-desk {
+  display:block; position:absolute; top:50%; left:50%; translate:-50% -50%;
+  width:max(100%,177.778dvh); aspect-ratio:16/9;
+  background:center / cover url("../assets/post-office.svg");
+}
+#room[data-scene="post-office"] { overflow:hidden; }
+#room .post-desk button { position:absolute; translate:-50% -50%; white-space:nowrap;
+  width:clamp(58px,12%,200px); height:14%; min-height:44px;
+  background:transparent; border:0; box-shadow:none; padding:0; outline:none;
+ }
+[data-post=register] { top:72%; left:50%; }
+[data-post=wall] { top:41%; left:56%; }
+:is(#postBook,#postCard) {
+  color:#65452b; margin:auto; width:min(480px,92vw); max-width:94vw; max-height:88dvh;
+  padding:24px; border:5px solid #fff8e1; border-radius:18px;
+  background:linear-gradient(130deg,#fffef4,#fff0d2); box-shadow:0 5px #c59a60,0 20px 65px #43241280;
+  font-size:15px; overscroll-behavior:contain;
+}
+:is(#postBook,#postCard)::backdrop { background:#381c0e80; }
+:is(#postBook,#postCard) small,:is(#postBook,#postCard) legend { color:#246857; font-weight:bold; }
+:is(#postBook,#postCard) h2 { margin:5px 0; font-size:24px; }
+:is(#postBook,#postCard) p { margin:9px 0; font-size:14px; line-height:1.55; }
+:is(#postBook,#postCard) button { border:0; color:#245e53; background:none; font:inherit; font-weight:bold; cursor:pointer; padding:10px; }
+:is(#postBook,#postCard) form[method] { float:right; }
+:is(#postBook,#postCard) fieldset { padding:0; border:0; margin:14px 0; min-width:0; }
+#postFaces { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; margin-top:6px; }
+#postFaces label { position:relative; }
+#postFaces input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+#postFaces img { display:block; width:100%; aspect-ratio:1; object-fit:contain; padding:4px; border-radius:50%; }
+#postFaces input:checked + img { background:#bdebd9; box-shadow:inset 0 0 0 2px #378d77; }
+#postFaces input:focus-visible + img,:is(#postBook,#postCard) :focus-visible { outline:3px solid #226555; outline-offset:1px; }
+:is(#postRegister,#letterForm) > label { display:block; margin:12px 0; font-weight:bold; }
+:is(#postRegister,#letterForm) input[name=nickname],:is(#postRegister,#letterForm) textarea {
+  display:block; width:100%; margin-top:5px; padding:10px; line-height:1.4;
+  font-family:inherit; font-size:16px; border:1px solid #cfac80; background:#fffdf6; border-radius:9px; color:inherit;
+}
+:is(#postRegister,#letterForm) button { display:block; width:100%; background:#276f60; color:white; border-radius:20px; box-shadow:0 3px #184e43; }
+#postWall article { background:#fffdf6; border:1px dashed #bf9260; padding:16px; border-radius:8px; margin:14px 0; overflow-wrap:anywhere; }
+#postWall img { width:48px; height:48px; object-fit:contain; float:left; margin-right:10px; }
+#postWall time { display:block; font-size:13px; color:#805b39; }
+#postWall p { white-space:pre-wrap; clear:both; }
+#postWall article:first-child::after {
+  display:block; width:fit-content; margin-left:auto; content:"鱼骨岛 · 已登岛";
+  color:#b44831; border:3px double; border-radius:50%; rotate:-8deg; padding:7px 12px; font-weight:bold;
+}
+@media(prefers-reduced-motion:no-preference) {
+  #postWall article:first-child::after { animation:postStamp .46s both; }
+  @keyframes postStamp { from { opacity:0; scale:1.75; } 60% { scale:.9; } 80% { scale:1.06; } }
+}
+@media(max-width:600px) {
+  :is(#postBook,#postCard) { padding:15px; }
+  [data-post=wall] { left:50%; }
+  :is(#postBook,#postCard) small { font-size:10px; }
+}
+@media(max-aspect-ratio:1/2) { [data-post=wall] { left:50%; } }
+@media(min-aspect-ratio:2/1) { [data-post=register] { top:calc(50% + 31dvh); } }
+
+#senderId,#passportNumber { font-weight:bold; color:#206458; overflow-wrap:anywhere; }
+#postCard [role=status] { font-weight:bold; color:#216450; }
+#postCard button:disabled { opacity:.64; cursor:wait; }
+
+[data-post=send] { left:14%; top:58%; }
+#room .post-desk button::before {
+  content:"✦"; display:block; color:#fffbea; font-size:21px;
+  text-shadow:0 1px 3px #643322,0 0 9px #ffc768; opacity:.85;
+}
+#room .post-desk span {
+  position:absolute; left:50%; bottom:calc(50% + 15px); translate:-50% 4px;
+  padding:4px 10px; background:#fff8e8f5; border-radius:16px;
+  color:#694727; box-shadow:0 2px 8px #542c1e26; font-size:13px; opacity:0; pointer-events:none;
+}
+#room .post-desk button:focus-visible span { opacity:1; translate:-50% 0; outline:2px solid #286757; }
+@media(hover:hover) {
+  #room .post-desk button:hover span { opacity:1; translate:-50% 0; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #room .post-desk button::before { animation:postalGlow 2.8s ease-in-out infinite alternate; }
+  #room .post-desk [data-post=wall]::before { animation-delay:-1.6s; }
+  #room .post-desk span { transition:opacity .2s, translate .2s; }
+  @keyframes postalGlow { from { opacity:.53; scale:.9; } to { opacity:1; scale:1.05; } }
+}
+@media(max-aspect-ratio:3/2) {
+  #room .post-desk [data-post=send] { left:calc(50% - 34vw); }
+  #room .post-desk button { width:18vw; min-width:48px; }
+}
+@media(max-aspect-ratio:4/3) {
+  #room .post-desk [data-post=send]::before {
+    content:"✉"; color:#fff8df; font-size:17px; background:#a83c2dcc;
+    width:32px; line-height:32px; border-radius:50%; margin:auto;
+  }
+}

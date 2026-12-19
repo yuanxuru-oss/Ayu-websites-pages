@@ -1,0 +1,127 @@
+[
+  {
+    "id": "comp-1",
+    "title": "🏆《金骐云宝——2026丙午马年IP设计》",
+    "tags": [
+      "2026",
+      "米兰设计周",
+      "IP设计"
+    ],
+    "desc": "",
+    "status": "国家一等奖",
+    "label": "米兰设计周",
+    "category": "IP设计",
+    "color": "#82d5bb"
+  },
+  {
+    "id": "comp-2",
+    "title": "《韧性方舟——内罗毕洪涝适应型模块化社区设计》",
+    "tags": [
+      "2026",
+      "米兰设计周",
+      "空间设计"
+    ],
+    "desc": "",
+    "status": "国家二等奖",
+    "label": "米兰设计周",
+    "category": "空间设计",
+    "color": "#f7cd67"
+  },
+  {
+    "id": "comp-3",
+    "title": "《雪域团子（Snowy Pompom）——冰雪运动IP设计》",
+    "tags": [
+      "2026",
+      "米兰设计周",
+      "AIGC创作"
+    ],
+    "desc": "",
+    "status": "全国决赛三等奖",
+    "label": "米兰设计周",
+    "category": "AIGC创作",
+    "color": "#efbdc3"
+  },
+  {
+    "id": "comp-4",
+    "title": "泉州数字经济产业园高校设计大赛",
+    "tags": [
+      "2025",
+      "泉州",
+      "设计大赛"
+    ],
+    "desc": "",
+    "status": "一等奖",
+    "label": "泉州数字经济产业园",
+    "category": "设计大赛",
+    "color": "#b8d59c"
+  },
+  {
+    "id": "comp-5",
+    "title": "国家奖学金",
+    "tags": [
+      "2024",
+      "荣誉",
+      "奖学金"
+    ],
+    "desc": "",
+    "status": "国家奖学金",
+    "label": "国家奖学金",
+    "category": "奖学金",
+    "color": "#eeb28d"
+  },
+  {
+    "id": "comp-6",
+    "title": "《凤翎千色：她力量的九种回响》",
+    "tags": [
+      "2026",
+      "NCDA",
+      "未来设计师"
+    ],
+    "desc": "未来设计师·全国高校数字艺术设计大赛（NCDA）",
+    "status": "省一等奖",
+    "label": "未来设计师 · NCDA",
+    "category": "未来设计师",
+    "color": "#82d5bb"
+  },
+  {
+    "id": "comp-7",
+    "title": "《刺桐红韵——小桐花城市IP设计》",
+    "tags": [
+      "2026",
+      "NCDA",
+      "未来设计师"
+    ],
+    "desc": "未来设计师·全国高校数字艺术设计大赛（NCDA）",
+    "status": "省二等奖",
+    "label": "未来设计师 · NCDA",
+    "category": "未来设计师",
+    "color": "#f7cd67"
+  },
+  {
+    "id": "comp-8",
+    "title": "《“Rb”元素企鹅个人IP设计》",
+    "tags": [
+      "2026",
+      "NCDA",
+      "未来设计师"
+    ],
+    "desc": "未来设计师·全国高校数字艺术设计大赛（NCDA）",
+    "status": "省三等奖",
+    "label": "未来设计师 · NCDA",
+    "category": "未来设计师",
+    "color": "#efbdc3"
+  },
+  {
+    "id": "honor-inspiration",
+    "title": "国家励志奖学金",
+    "tags": [
+      "2024",
+      "国家励志奖学金"
+    ],
+    "desc": "",
+    "status": "国家级荣誉",
+    "label": "国家励志奖学金",
+    "category": "",
+    "color": "#efbdc3"
+  }
+]

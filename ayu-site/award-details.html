@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>获奖作品 · 阿鱼的小岛</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <style>
+    body { margin:0; background:#f7f3df; color:#725d42; font-family:system-ui,sans-serif; }
+    main { max-width:700px; margin:10vh auto; padding:28px; }
+    a { color:#477c77; }
+    article { margin-top:32px; padding:clamp(24px,5vw,48px); border:2px solid #c4b89e; border-radius:24px; background:#fff9e8; }
+    h1 { font-size:clamp(24px,4vw,36px); line-height:1.5; color:#794f27; }
+    .level { display:inline-block; padding:9px 18px; background:#f7cd67; border-radius:30px; font-weight:800; }
+    p { line-height:1.9; }
+    small { color:#9f927d; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./index.html#awards">← 返回荣誉收藏架</a>
+    <article><p id="award-meta"></p><h1 id="award-title">正在打开获奖记录…</h1><p class="level" id="award-level"></p><p id="award-description"></p></article>
+  </main>
+  <script type="module">
+    try {
+      const response = await fetch('./assets/award-preview.json', {cache:'no-cache'});
+      if (!response.ok) throw new Error('Award data unavailable');
+      const awards = await response.json();
+      const award = awards.find(item => item.id === new URLSearchParams(location.search).get('id'));
+      if (!award) throw new Error('Award not found');
+      document.title = `${award.label} · ${award.status} · 阿鱼的小岛`;
+      document.querySelector('#award-meta').textContent = `${award.tags.join(' / ')}`;
+      document.querySelector('#award-title').textContent = award.title.replace(/^🏆/, '');
+      document.querySelector('#award-level').textContent = award.status;
+      document.querySelector('#award-description').textContent = award.desc;
+    } catch {
+      document.querySelector('#award-title').textContent = '暂时无法打开这条获奖记录';
+    }
+  </script>
+</body>
+</html>
