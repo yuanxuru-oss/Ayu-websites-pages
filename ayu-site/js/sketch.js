@@ -4,7 +4,7 @@ export function initSketch(allCards, openWork, viewer) {
   const play = book.querySelector('.sketch-play');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0, elapsed = 0, frame = 0, last = 0, visible = false, paused = reduced.matches;
-  const groups = { visual: ['ayu', 'kitchen', 'starlight'], interactive: ['h5', 'tea', 'express'] };
+  const groups = { visual: ['ayu', 'kitchen', 'starlight'], interactive: ['fanpan-laixin', 'h5', 'tea', 'express'] };
   const filters = [...book.querySelectorAll('[data-group]')];
   const strip = book.querySelector('.sketch-strip');
   let cards, tabs, advancing;

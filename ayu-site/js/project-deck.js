@@ -1,5 +1,5 @@
 import { initFolio } from './folio.js';
-import { initSketch } from './sketch.js?v=sharp3';
+import { initSketch } from './sketch.js?v=fan1';
 export function initProjectDeck() {
   const deck = document.querySelector('.project-deck');
   if (!deck) return;
@@ -46,6 +46,8 @@ export function initProjectDeck() {
     const { versions } = card;
     const title = versions ? card.title : card.querySelector('.project-card-name').textContent;
     viewer.querySelector('strong').textContent = title;
+    const fanpan = card.dataset?.projectCard === 'fanpan-laixin';
+    viewer.querySelector('header a').hidden = !fanpan;
     image.alt = title + '作品长图';
     image.classList.remove('enlarged');
     zoom.textContent = '放大';
@@ -80,7 +82,7 @@ export function initProjectDeck() {
         area.append(page);
       }
     } else {
-      image.src = './assets/works/' + card.dataset.projectCard + '.jpg';
+      image.src = './assets/works/' + card.dataset.projectCard + (fanpan ? '.webp' : '.jpg');
     }
     viewer.showModal();
     image.parentElement.scrollTo(0, 0);
@@ -100,6 +102,7 @@ export function initProjectDeck() {
   const folio = initFolio(board, viewer, reduced);
   const projects = [
     ['course', '课程桌 CourseDesk', '效率工具'],
+    ['fanpan-laixin', '番畔来信', '互动 H5'],
     ['h5', '下班了吗？', '互动 H5']
   ];
   const filters = board.querySelector('.board-filters');

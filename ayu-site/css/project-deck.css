@@ -214,3 +214,5 @@ html:has(#room[open]) { overflow:hidden; }
   #sketch strong { width:100%; padding:6px; }
   .sketch-strip { --tile:min(10vw,40px); }
 }
+
+#workViewer header a { color:#185b52; font-size:14px; padding:10px 0; white-space:nowrap; }

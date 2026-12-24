@@ -1,5 +1,5 @@
 import { initAwardStack } from './award-stack.js?v=collection1';
-import { initProjectDeck } from './project-deck.js?v=bake1';
+import { initProjectDeck } from './project-deck.js?v=fan1';
 import { initChapterReveal, initTitleReveal } from './chapter-reveal.js';
 import { initFlight } from './flight.js?v=notice1';
 import { initLoading } from './loading.js?v=belt2';
