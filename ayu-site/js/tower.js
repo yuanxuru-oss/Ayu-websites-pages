@@ -9,8 +9,14 @@ new ResizeObserver(() => {
 function record(item) {
   const article = document.createElement('article');
   const line = document.createElement('b');
-  line.textContent = [item.tags[0],item.label,item.status].join(' · ');
-  article.append(line,item.title);
+  const title = item.title.replace(/^🏆\s*/u, '');
+  const year = document.createElement('time');
+  year.textContent = item.tags[0];
+  line.append(year, item.label === title ? '奖学金' : item.label);
+  const badge = document.createElement('span');
+  badge.textContent = item.status;
+  if (item.status !== title) line.append(badge);
+  article.append(line, title);
   return article;
 }
 
@@ -32,7 +38,8 @@ for (const entry of pan.querySelectorAll('button')) {
       return;
     }
     try {
-      awards ??= await fetch('./assets/award-preview.json', {cache:'no-cache'}).then(r => r.json());
+      awards ??= await fetch('./assets/award-preview.json', {cache:'no-cache'}).then(r => r.json())
+        .then(items => items.sort((a, b) => Number(b.tags[0]) - Number(a.tags[0])));
     } catch {
       content.textContent = '暂时无法读取收藏，请关闭后重试。';
       return;
@@ -44,8 +51,17 @@ for (const entry of pan.querySelectorAll('button')) {
       const filter = document.createElement('select');
       filter.setAttribute('aria-label','按赛事筛选');
       for (const label of new Set(['全部荣誉',...awards.map(a=>a.label)])) filter.add(new Option(label));
-      filter.onchange = () => list.replaceChildren(...awards.filter(a=>!filter.selectedIndex || a.label===filter.value).map(record));
-      content.prepend(filter);
+      const bar = document.createElement('div');
+      bar.className = 'honor-filter';
+      const count = document.createElement('output');
+      filter.onchange = () => {
+        const matches = awards.filter(a => !filter.selectedIndex || a.label === filter.value);
+        list.replaceChildren(...matches.map(record));
+        count.textContent = '共 ' + matches.length + ' 项';
+        panel.scrollTop = 0;
+      };
+      bar.append(filter, count);
+      content.prepend(bar);
       filter.onchange();
     }
   };

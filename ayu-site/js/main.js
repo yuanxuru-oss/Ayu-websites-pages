@@ -1,7 +1,7 @@
 import { initAwardStack } from './award-stack.js?v=collection1';
 import { initProjectDeck } from './project-deck.js?v=fan1';
 import { initChapterReveal, initTitleReveal } from './chapter-reveal.js';
-import { initFlight } from './flight.js?v=notice1';
+import { initFlight } from './flight.js?v=landing2';
 import { initLoading } from './loading.js?v=belt2';
 import { initMapInteractions } from './map-interactions.js?v=bake1';
 import { initNavigation } from './navigation.js';

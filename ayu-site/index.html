@@ -15,8 +15,9 @@
     <link rel="stylesheet" href="./css/project-deck.css?v=fan1">
     <link rel="stylesheet" href="./css/post-office.css?v=fit1">
     <link rel="stylesheet" href="./css/award-shelf.css?v=fish1">
-    <link rel="stylesheet" href="./css/tower.css?v=sky2">
+    <link rel="stylesheet" href="./css/tower.css?v=honors1">
     <link rel="stylesheet" href="./css/island-life.css?v=seasons4fan">
+    <link rel="stylesheet" href="./css/computer.css?v=updates1">
   </head>
   <body>
     <!-- Loading screen and persistent site navigation. -->
@@ -460,7 +461,7 @@
     <footer class="footer">
       鱼骨岛 · Fishbone Island © 阿鱼 Ayu
     </footer>
-    <script type="module" src="./js/main.js?v=seasons4">
+    <script type="module" src="./js/main.js?v=landing2">
     </script>
     <dialog id="soundPanel" class="isle-panel" aria-labelledby="soundTitle">
       <form method="dialog"><button aria-label="关闭设置">×</button></form>
@@ -493,6 +494,7 @@
             <button type="button" data-post="wall" aria-haspopup="dialog"><span>查看足迹</span></button>
           </div>
           <button id="bookHit" aria-label="翻开画本" aria-haspopup="dialog"></button>
+          <button id="computerHit" aria-label="打开阿鱼的电脑" aria-haspopup="dialog">✦</button>
           <button id="boardHit" aria-label="打开工坊项目板" aria-haspopup="dialog">✦</button>
         </div>
       </div>
@@ -504,7 +506,7 @@
       </div>
       <form method="dialog"><button autofocus>← 返回地图</button></form>
     </dialog>
-    <script type="module" src="./js/tower.js?v=content2"></script>
+    <script type="module" src="./js/tower.js?v=honors2"></script>
     <dialog id="towerPanel" aria-labelledby="towerTitle">
       <form method="dialog"><button aria-label="返回高光塔">×</button></form>
       <h2 id="towerTitle"></h2>
@@ -562,5 +564,18 @@
       <header><strong id="workTitle"></strong><a hidden href="https://fanpan-laixin.yoselin-fishbone-ai.workers.dev/" target="_blank" rel="noopener noreferrer">体验 H5 ↗</a><button type="button" data-zoom>放大</button><button type="button" data-close autofocus>关闭</button></header>
       <div tabindex="0"><img alt=""></div>
     </dialog>
+    <dialog id="computer" aria-label="阿鱼的电脑">
+      <div class="pc-screen">
+        <button class="pc-paper" aria-label="给企鹅换表情"><img alt="" src="./assets/pc/penguin.webp"></button>
+        <div class="pc-icons"></div>
+        <section class="pc-app" hidden aria-labelledby="pcTitle">
+          <header><strong id="pcTitle"></strong><button aria-label="最小化">−</button><button aria-label="关闭窗口">×</button></header>
+          <div class="pc-content"></div>
+        </section>
+        <nav hidden aria-label="开始菜单"></nav>
+        <footer><button aria-expanded="false">Ayu OS</button><button class="pc-updates">更新日志</button><button hidden class="pc-task"></button><time></time><button aria-label="关机并返回工坊" title="关机并返回工坊">⏻</button></footer>
+      </div>
+    </dialog>
+    <script type="module" src="./js/computer.js?v=updates1"></script>
   </body>
 </html>

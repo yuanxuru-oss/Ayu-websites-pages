@@ -262,9 +262,10 @@ export function initFlight() {
 
     const mapTop = stage.getBoundingClientRect().top;
     const landingFade = Math.min(1, Math.max(0,
-      (viewportHeight * 0.62 - mapTop) / (viewportHeight * 0.32)));
-    plane.style.opacity = String(opacity * (1 - (approach > 0.95 ? landingFade : 0)));
-    stage.classList.toggle('plane-landed', approach > 0.95 && landingFade === 1);
+      (viewportHeight - mapTop) / (viewportHeight * 0.22)));
+    plane.style.opacity = String(opacity * (1 - landingFade));
+    trailGroup.style.opacity = String(1 - landingFade);
+    stage.classList.toggle('plane-landed', landingFade === 1);
     stage.classList.toggle('arrived', mapTop < viewportHeight * 0.78);
 
     let activeSection = 0;
