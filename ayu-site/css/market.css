@@ -1,0 +1,62 @@
+html:has(#marketPanel[open]) {overflow:hidden}
+#marketPanel,#stallPanel {margin:auto;padding:0;color:#56341e;overscroll-behavior:contain}
+#marketPanel {width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#64452d;overflow:hidden}
+#marketPanel::backdrop,#stallPanel::backdrop {background:#261c16a8}
+#marketPanel form button,#marketPanel .market-hints,.market-nav button,#stallPanel button,.market-wall a,.market-street span {
+  cursor:pointer;border:2px solid #74462f;color:#58351f;background:#fff1ca;border-radius:24px;
+  font:700 15px/1.3 "Microsoft YaHei",sans-serif;padding:10px 17px;box-shadow:0 3px #945430;text-decoration:none;
+}
+#marketPanel form {position:absolute;left:3%;top:max(3%,env(safe-area-inset-top))}
+#stallPanel {width:min(92vw,500px);max-height:90dvh;border:3px solid #77452c;border-radius:22px;padding:20px;background:#fff5d9;text-align:center}
+#stallPanel form {float:right}
+#stallPanel form button {padding:5px 13px;font-size:22px}
+#stallPanel h2 {text-align:left;margin:0 0 16px}
+.stall-body {clear:both;line-height:1.6}
+.stall-body p {margin:10px 0 16px}
+.market-wall {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.market-wall a {padding:6px 6px 10px;border-radius:14px}
+.market-wall img,.shop-photo {width:100%;border-radius:10px;display:block;margin-bottom:8px}
+.shop-photo {max-height:33dvh;object-fit:contain}
+.prize {margin:auto auto 18px;display:grid;place-content:center;justify-items:center;width:150px;height:150px;border:4px double #945430;border-radius:50%;background:#ffe3a2;font-size:42px}
+.prize strong {font-size:16px}
+.prize img {width:84px;height:84px;object-fit:contain;mix-blend-mode:multiply}
+.badge-book {display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:12px}
+.badge-book>* {width:100%;aspect-ratio:1;display:grid;place-items:center;background:#f2dfb3;object-fit:contain;border-radius:50%;border:1px solid #b88147}
+#stallPanel .spin {background:#faaf59}
+.market-pan {position:absolute;inset:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.market-street {position:relative;height:100%;aspect-ratio:1672/941;margin:auto}
+.market-street>img {width:100%;height:100%;display:block;pointer-events:none}
+.market-hit {position:absolute;background:none;border:0;cursor:pointer;padding:0}
+.market-hit::before {content:"✦";position:absolute;right:10%;top:12%;font:clamp(16px,3dvh,30px) Georgia;color:#fff8bd;text-shadow:0 0 3px #7b441b,0 0 10px #ffa240}
+.market-hit span {position:absolute;left:50%;top:42%;translate:-50% -50%;white-space:nowrap;opacity:0;pointer-events:none}
+.market-hit:is(:hover,:focus-visible) span,.show-hints span {opacity:1}
+#marketPanel .market-hints {position:absolute;right:3%;top:max(3%,env(safe-area-inset-top))}
+.market-nav {position:absolute;left:50%;translate:-50%;bottom:max(12px,env(safe-area-inset-bottom));white-space:nowrap;display:flex;gap:5px}
+#marketPanel .market-nav button {font-size:14px;padding:10px}
+.market-book {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.market-book>* {display:grid;place-items:center;color:#235d52;background:#ffebbd;border:1px dashed #af824e;border-radius:12px;padding:5px;font-size:13px;min-height:85px}
+.market-book img {width:100%;max-width:90px;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}
+.market-receipt {background:#fffdf0;padding:18px;box-shadow:0 4px 10px #79411b24}
+.market-receipt hr {border:0;border-top:2px dashed #d2b599}
+@media(min-aspect-ratio:1672/941) {
+  .market-nav {display:none}
+  #marketPanel {background:linear-gradient(#a7dbed 35%,#8eaf68 75%,#bb834f)}
+  #marketPanel::before {content:'';position:absolute;inset:0;background:url(../assets/market/stall.webp) center/cover;filter:blur(12px)}
+}
+@media(max-height:520px) {
+  #marketPanel form button,#marketPanel .market-hints,.market-hit span {padding:6px 10px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .market-hit span {transition:opacity .16s}
+  .market-hit::before {animation:stallShine 2.8s ease-in-out infinite alternate}
+  .market-hit:nth-child(odd)::before {animation-delay:-1.5s}
+  @keyframes stallShine {from {opacity:.55;scale:.78} to {opacity:1;scale:1.12}}
+}
+@media(min-width:761px) {
+  #marketPanel,#stallPanel {zoom:calc(1 / 1.1)}
+}
+@media(min-aspect-ratio:3/2) and (max-aspect-ratio:1672/941) {
+  .market-street {width:100%;height:auto;top:50%;translate:0 -50%}
+  .market-nav {display:none}
+  #marketPanel::before {content:'';position:absolute;inset:0;background:url(../assets/market/stall.webp) center/cover;filter:blur(12px)}
+}
